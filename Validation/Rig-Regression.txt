@@ -1,0 +1,253 @@
+PASS PIG_Classic has skeletal Animation
+PASS PIG_Classic has four independent feet
+PASS PIG_Classic imports Idle
+PASS PIG_Classic Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Classic Idle preserves FBX root
+PASS PIG_Classic imports Walk
+PASS PIG_Classic Walk mesh above table, y=0,0016..1,1231
+PASS PIG_Classic Walk preserves FBX root
+PASS PIG_Classic walk articulates foot, travel=0,1866667
+PASS PIG_Classic imports Hit
+PASS PIG_Classic Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Classic Hit preserves FBX root
+PASS PIG_Classic imports HeavyHit
+PASS PIG_Classic HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Classic HeavyHit preserves FBX root
+PASS PIG_TINY has skeletal Animation
+PASS PIG_TINY has four independent feet
+PASS PIG_TINY imports Idle
+PASS PIG_TINY Idle mesh above table, y=0,0013..0,7008
+PASS PIG_TINY Idle preserves FBX root
+PASS PIG_TINY imports Walk
+PASS PIG_TINY Walk mesh above table, y=0,0010..0,7188
+PASS PIG_TINY Walk preserves FBX root
+PASS PIG_TINY walk articulates foot, travel=0,1194667
+PASS PIG_TINY imports Hit
+PASS PIG_TINY Hit mesh above table, y=0,0013..0,7065
+PASS PIG_TINY Hit preserves FBX root
+PASS PIG_TINY imports HeavyHit
+PASS PIG_TINY HeavyHit mesh above table, y=0,0013..0,7073
+PASS PIG_TINY HeavyHit preserves FBX root
+PASS PIG_Heavy has skeletal Animation
+PASS PIG_Heavy has four independent feet
+PASS PIG_Heavy imports Idle
+PASS PIG_Heavy Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Heavy Idle preserves FBX root
+PASS PIG_Heavy imports Walk
+PASS PIG_Heavy Walk mesh above table, y=0,0015..1,1231
+PASS PIG_Heavy Walk preserves FBX root
+PASS PIG_Heavy walk articulates foot, travel=0,1866667
+PASS PIG_Heavy imports Hit
+PASS PIG_Heavy Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Heavy Hit preserves FBX root
+PASS PIG_Heavy imports HeavyHit
+PASS PIG_Heavy HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Heavy HeavyHit preserves FBX root
+PASS PIG_Golden has skeletal Animation
+PASS PIG_Golden has four independent feet
+PASS PIG_Golden imports Idle
+PASS PIG_Golden Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Golden Idle preserves FBX root
+PASS PIG_Golden imports Walk
+PASS PIG_Golden Walk mesh above table, y=0,0016..1,1231
+PASS PIG_Golden Walk preserves FBX root
+PASS PIG_Golden walk articulates foot, travel=0,1866667
+PASS PIG_Golden imports Hit
+PASS PIG_Golden Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Golden Hit preserves FBX root
+PASS PIG_Golden imports HeavyHit
+PASS PIG_Golden HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Golden HeavyHit preserves FBX root
+PASS PIG_Armored has skeletal Animation
+PASS PIG_Armored has four independent feet
+PASS PIG_Armored imports Idle
+PASS PIG_Armored Idle mesh above table, y=0,0020..1,3269
+PASS PIG_Armored Idle preserves FBX root
+PASS PIG_Armored imports Walk
+PASS PIG_Armored Walk mesh above table, y=0,0016..1,3526
+PASS PIG_Armored Walk preserves FBX root
+PASS PIG_Armored walk articulates foot, travel=0,1866667
+PASS PIG_Armored imports Hit
+PASS PIG_Armored Hit mesh above table, y=0,0020..1,3436
+PASS PIG_Armored Hit preserves FBX root
+PASS PIG_Armored imports HeavyHit
+PASS PIG_Armored HeavyHit mesh above table, y=0,0020..1,3441
+PASS PIG_Armored HeavyHit preserves FBX root
+PASS PIG_Boss has skeletal Animation
+PASS PIG_Boss has four independent feet
+PASS PIG_Boss imports Idle
+PASS PIG_Boss Idle mesh above table, y=0,0020..1,2587
+PASS PIG_Boss Idle preserves FBX root
+PASS PIG_Boss imports Walk
+PASS PIG_Boss Walk mesh above table, y=0,0016..1,2875
+PASS PIG_Boss Walk preserves FBX root
+PASS PIG_Boss walk articulates foot, travel=0,1866667
+PASS PIG_Boss imports Hit
+PASS PIG_Boss Hit mesh above table, y=0,0020..1,2754
+PASS PIG_Boss Hit preserves FBX root
+PASS PIG_Boss imports HeavyHit
+PASS PIG_Boss HeavyHit mesh above table, y=0,0020..1,2758
+PASS PIG_Boss HeavyHit preserves FBX root
+PASS PIG_Rainbow has skeletal Animation
+PASS PIG_Rainbow has four independent feet
+PASS PIG_Rainbow imports Idle
+PASS PIG_Rainbow Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Rainbow Idle preserves FBX root
+PASS PIG_Rainbow imports Walk
+PASS PIG_Rainbow Walk mesh above table, y=0,0016..1,1231
+PASS PIG_Rainbow Walk preserves FBX root
+PASS PIG_Rainbow walk articulates foot, travel=0,1866667
+PASS PIG_Rainbow imports Hit
+PASS PIG_Rainbow Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Rainbow Hit preserves FBX root
+PASS PIG_Rainbow imports HeavyHit
+PASS PIG_Rainbow HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Rainbow HeavyHit preserves FBX root
+PASS PIG_Business has skeletal Animation
+PASS PIG_Business has four independent feet
+PASS PIG_Business imports Idle
+PASS PIG_Business Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Business Idle preserves FBX root
+PASS PIG_Business imports Walk
+PASS PIG_Business Walk mesh above table, y=0,0016..1,1231
+PASS PIG_Business Walk preserves FBX root
+PASS PIG_Business walk articulates foot, travel=0,1866667
+PASS PIG_Business imports Hit
+PASS PIG_Business Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Business Hit preserves FBX root
+PASS PIG_Business imports HeavyHit
+PASS PIG_Business HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Business HeavyHit preserves FBX root
+PASS PIG_Clown has skeletal Animation
+PASS PIG_Clown has four independent feet
+PASS PIG_Clown imports Idle
+PASS PIG_Clown Idle mesh above table, y=0,0020..1,3607
+PASS PIG_Clown Idle preserves FBX root
+PASS PIG_Clown imports Walk
+PASS PIG_Clown Walk mesh above table, y=0,0016..1,3850
+PASS PIG_Clown Walk preserves FBX root
+PASS PIG_Clown walk articulates foot, travel=0,1866667
+PASS PIG_Clown imports Hit
+PASS PIG_Clown Hit mesh above table, y=0,0020..1,3754
+PASS PIG_Clown Hit preserves FBX root
+PASS PIG_Clown imports HeavyHit
+PASS PIG_Clown HeavyHit mesh above table, y=0,0020..1,3761
+PASS PIG_Clown HeavyHit preserves FBX root
+PASS PIG_Manga has skeletal Animation
+PASS PIG_Manga has four independent feet
+PASS PIG_Manga imports Idle
+PASS PIG_Manga Idle mesh above table, y=0,0020..1,3175
+PASS PIG_Manga Idle preserves FBX root
+PASS PIG_Manga imports Walk
+PASS PIG_Manga Walk mesh above table, y=0,0016..1,3490
+PASS PIG_Manga Walk preserves FBX root
+PASS PIG_Manga walk articulates foot, travel=0,1866667
+PASS PIG_Manga imports Hit
+PASS PIG_Manga Hit mesh above table, y=0,0020..1,3295
+PASS PIG_Manga Hit preserves FBX root
+PASS PIG_Manga imports HeavyHit
+PASS PIG_Manga HeavyHit mesh above table, y=0,0020..1,3303
+PASS PIG_Manga HeavyHit preserves FBX root
+PASS PIG_Pirate has skeletal Animation
+PASS PIG_Pirate has four independent feet
+PASS PIG_Pirate imports Idle
+PASS PIG_Pirate Idle mesh above table, y=0,0020..1,2238
+PASS PIG_Pirate Idle preserves FBX root
+PASS PIG_Pirate imports Walk
+PASS PIG_Pirate Walk mesh above table, y=0,0016..1,2500
+PASS PIG_Pirate Walk preserves FBX root
+PASS PIG_Pirate walk articulates foot, travel=0,1866667
+PASS PIG_Pirate imports Hit
+PASS PIG_Pirate Hit mesh above table, y=0,0020..1,2352
+PASS PIG_Pirate Hit preserves FBX root
+PASS PIG_Pirate imports HeavyHit
+PASS PIG_Pirate HeavyHit mesh above table, y=0,0020..1,2360
+PASS PIG_Pirate HeavyHit preserves FBX root
+PASS PIG_Astronaut has skeletal Animation
+PASS PIG_Astronaut has four independent feet
+PASS PIG_Astronaut imports Idle
+PASS PIG_Astronaut Idle mesh above table, y=0,0020..1,1721
+PASS PIG_Astronaut Idle preserves FBX root
+PASS PIG_Astronaut imports Walk
+PASS PIG_Astronaut Walk mesh above table, y=0,0016..1,1990
+PASS PIG_Astronaut Walk preserves FBX root
+PASS PIG_Astronaut walk articulates foot, travel=0,1866667
+PASS PIG_Astronaut imports Hit
+PASS PIG_Astronaut Hit mesh above table, y=0,0020..1,1823
+PASS PIG_Astronaut Hit preserves FBX root
+PASS PIG_Astronaut imports HeavyHit
+PASS PIG_Astronaut HeavyHit mesh above table, y=0,0020..1,1831
+PASS PIG_Astronaut HeavyHit preserves FBX root
+PASS PIG_Robot has skeletal Animation
+PASS PIG_Robot has four independent feet
+PASS PIG_Robot imports Idle
+PASS PIG_Robot Idle mesh above table, y=0,0020..1,3649
+PASS PIG_Robot Idle preserves FBX root
+PASS PIG_Robot imports Walk
+PASS PIG_Robot Walk mesh above table, y=0,0016..1,3885
+PASS PIG_Robot Walk preserves FBX root
+PASS PIG_Robot walk articulates foot, travel=0,1866667
+PASS PIG_Robot imports Hit
+PASS PIG_Robot Hit mesh above table, y=0,0020..1,3803
+PASS PIG_Robot Hit preserves FBX root
+PASS PIG_Robot imports HeavyHit
+PASS PIG_Robot HeavyHit mesh above table, y=0,0020..1,3809
+PASS PIG_Robot HeavyHit preserves FBX root
+PASS PIG_Knight has skeletal Animation
+PASS PIG_Knight has four independent feet
+PASS PIG_Knight imports Idle
+PASS PIG_Knight Idle mesh above table, y=0,0020..1,3269
+PASS PIG_Knight Idle preserves FBX root
+PASS PIG_Knight imports Walk
+PASS PIG_Knight Walk mesh above table, y=0,0016..1,3526
+PASS PIG_Knight Walk preserves FBX root
+PASS PIG_Knight walk articulates foot, travel=0,1866667
+PASS PIG_Knight imports Hit
+PASS PIG_Knight Hit mesh above table, y=0,0020..1,3436
+PASS PIG_Knight Hit preserves FBX root
+PASS PIG_Knight imports HeavyHit
+PASS PIG_Knight HeavyHit mesh above table, y=0,0020..1,3441
+PASS PIG_Knight HeavyHit preserves FBX root
+PASS PIG_Botanical has skeletal Animation
+PASS PIG_Botanical has four independent feet
+PASS PIG_Botanical imports Idle
+PASS PIG_Botanical Idle mesh above table, y=0,0020..1,0948
+PASS PIG_Botanical Idle preserves FBX root
+PASS PIG_Botanical imports Walk
+PASS PIG_Botanical Walk mesh above table, y=0,0016..1,1231
+PASS PIG_Botanical Walk preserves FBX root
+PASS PIG_Botanical walk articulates foot, travel=0,1866667
+PASS PIG_Botanical imports Hit
+PASS PIG_Botanical Hit mesh above table, y=0,0020..1,1038
+PASS PIG_Botanical Hit preserves FBX root
+PASS PIG_Botanical imports HeavyHit
+PASS PIG_Botanical HeavyHit mesh above table, y=0,0020..1,1046
+PASS PIG_Botanical HeavyHit preserves FBX root
+PASS PIG_Dragon has skeletal Animation
+PASS PIG_Dragon has four independent feet
+PASS PIG_Dragon imports Idle
+PASS PIG_Dragon Idle mesh above table, y=0,0020..1,2881
+PASS PIG_Dragon Idle preserves FBX root
+PASS PIG_Dragon imports Walk
+PASS PIG_Dragon Walk mesh above table, y=0,0016..1,3133
+PASS PIG_Dragon Walk preserves FBX root
+PASS PIG_Dragon walk articulates foot, travel=0,1866667
+PASS PIG_Dragon imports Hit
+PASS PIG_Dragon Hit mesh above table, y=0,0020..1,3011
+PASS PIG_Dragon Hit preserves FBX root
+PASS PIG_Dragon imports HeavyHit
+PASS PIG_Dragon HeavyHit mesh above table, y=0,0020..1,3018
+PASS PIG_Dragon HeavyHit preserves FBX root
+PASS ceramic damage shader supported
+PASS authored hammer clip Windup
+PASS authored hammer clip Swing
+PASS authored hammer clip PigBounce
+PASS authored hammer clip WoodBounce
+PASS authored hammer clip Recover
+PASS per-pig ceramic damage materials present
+PASS healthy pigs have no cracks
+PASS low HP increases damage shader only on injured pig
+PASS no numeric HP in interface
+PASS damage shader renders visible geometry
+PASS GPU injury tint becomes redder
+PASS GPU cracks increase progressively: 0 -> 2597 pixels

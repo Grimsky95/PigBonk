@@ -1,0 +1,77 @@
+PASS old save retains totals, coins and upgrades; species tracking starts clean
+PASS only Classic initially unlocked
+PASS 30 Classics killed means 30 percent toward Mini
+PASS locked species cannot progress
+PASS 99 kills do not unlock early
+PASS hundredth Classic unlocks exactly the Mini
+PASS extra Classics do not progress the next species
+PASS 30 Minis progress the Costaud independently
+PASS per-species progress persists across save reload
+PASS random draw includes old and new species at both bounds
+PASS malformed counts are bounded and cannot bypass the chain
+PASS nonlethal hit does not increment collection
+PASS actual lethal strike unlocks new species at 100
+PASS dead target cannot increment progress twice
+PASS all sixteen unlocked species can spawn in actual rules
+PASS new runs never spawn locked species
+PASS collection portrait imported: PIG_Classic
+PASS animated model available: PIG_Classic
+PASS collection portrait imported: PIG_TINY
+PASS animated model available: PIG_TINY
+PASS collection portrait imported: PIG_Heavy
+PASS animated model available: PIG_Heavy
+PASS collection portrait imported: PIG_Golden
+PASS animated model available: PIG_Golden
+PASS collection portrait imported: PIG_Armored
+PASS animated model available: PIG_Armored
+PASS costume consolidated into one skinned renderer: PIG_Armored
+PASS authored costume materials imported: PIG_Armored
+PASS collection portrait imported: PIG_Boss
+PASS animated model available: PIG_Boss
+PASS collection portrait imported: PIG_Rainbow
+PASS animated model available: PIG_Rainbow
+PASS costume consolidated into one skinned renderer: PIG_Rainbow
+PASS authored costume materials imported: PIG_Rainbow
+PASS collection portrait imported: PIG_Business
+PASS animated model available: PIG_Business
+PASS costume consolidated into one skinned renderer: PIG_Business
+PASS authored costume materials imported: PIG_Business
+PASS collection portrait imported: PIG_Clown
+PASS animated model available: PIG_Clown
+PASS costume consolidated into one skinned renderer: PIG_Clown
+PASS authored costume materials imported: PIG_Clown
+PASS collection portrait imported: PIG_Manga
+PASS animated model available: PIG_Manga
+PASS costume consolidated into one skinned renderer: PIG_Manga
+PASS authored costume materials imported: PIG_Manga
+PASS collection portrait imported: PIG_Pirate
+PASS animated model available: PIG_Pirate
+PASS costume consolidated into one skinned renderer: PIG_Pirate
+PASS authored costume materials imported: PIG_Pirate
+PASS collection portrait imported: PIG_Astronaut
+PASS animated model available: PIG_Astronaut
+PASS costume consolidated into one skinned renderer: PIG_Astronaut
+PASS authored costume materials imported: PIG_Astronaut
+PASS collection portrait imported: PIG_Robot
+PASS animated model available: PIG_Robot
+PASS costume consolidated into one skinned renderer: PIG_Robot
+PASS authored costume materials imported: PIG_Robot
+PASS collection portrait imported: PIG_Knight
+PASS animated model available: PIG_Knight
+PASS costume consolidated into one skinned renderer: PIG_Knight
+PASS authored costume materials imported: PIG_Knight
+PASS collection portrait imported: PIG_Botanical
+PASS animated model available: PIG_Botanical
+PASS costume consolidated into one skinned renderer: PIG_Botanical
+PASS authored costume materials imported: PIG_Botanical
+PASS collection portrait imported: PIG_Dragon
+PASS animated model available: PIG_Dragon
+PASS costume consolidated into one skinned renderer: PIG_Dragon
+PASS authored costume materials imported: PIG_Dragon
+PASS actual collection shelf contains all sixteen species
+PASS shelves scroll in portrait layout
+PASS next species displays its progress and requirement
+PASS last locked species can be inspected
+PASS last shelf is reachable by scrolling
+PASS hub exposes collection entry
+PASS collection tests never write player save

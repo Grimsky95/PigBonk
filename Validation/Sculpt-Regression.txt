@@ -1,0 +1,48 @@
+PASS sculpted smooth mesh within geometry budget: PIG_Classic
+PASS portrait preserves soft edges: PIG_Classic
+PASS destruction fragments match current sculpt: PIG_Classic
+PASS sculpted smooth mesh within geometry budget: PIG_TINY
+PASS portrait preserves soft edges: PIG_TINY
+PASS destruction fragments match current sculpt: PIG_TINY
+PASS sculpted smooth mesh within geometry budget: PIG_Heavy
+PASS portrait preserves soft edges: PIG_Heavy
+PASS destruction fragments match current sculpt: PIG_Heavy
+PASS sculpted smooth mesh within geometry budget: PIG_Golden
+PASS portrait preserves soft edges: PIG_Golden
+PASS destruction fragments match current sculpt: PIG_Golden
+PASS sculpted smooth mesh within geometry budget: PIG_Armored
+PASS portrait preserves soft edges: PIG_Armored
+PASS destruction fragments match current sculpt: PIG_Armored
+PASS sculpted smooth mesh within geometry budget: PIG_Boss
+PASS portrait preserves soft edges: PIG_Boss
+PASS destruction fragments match current sculpt: PIG_Boss
+PASS sculpted smooth mesh within geometry budget: PIG_Rainbow
+PASS portrait preserves soft edges: PIG_Rainbow
+PASS destruction fragments match current sculpt: PIG_Rainbow
+PASS sculpted smooth mesh within geometry budget: PIG_Business
+PASS portrait preserves soft edges: PIG_Business
+PASS destruction fragments match current sculpt: PIG_Business
+PASS sculpted smooth mesh within geometry budget: PIG_Clown
+PASS portrait preserves soft edges: PIG_Clown
+PASS destruction fragments match current sculpt: PIG_Clown
+PASS sculpted smooth mesh within geometry budget: PIG_Manga
+PASS portrait preserves soft edges: PIG_Manga
+PASS destruction fragments match current sculpt: PIG_Manga
+PASS sculpted smooth mesh within geometry budget: PIG_Pirate
+PASS portrait preserves soft edges: PIG_Pirate
+PASS destruction fragments match current sculpt: PIG_Pirate
+PASS sculpted smooth mesh within geometry budget: PIG_Astronaut
+PASS portrait preserves soft edges: PIG_Astronaut
+PASS destruction fragments match current sculpt: PIG_Astronaut
+PASS sculpted smooth mesh within geometry budget: PIG_Robot
+PASS portrait preserves soft edges: PIG_Robot
+PASS destruction fragments match current sculpt: PIG_Robot
+PASS sculpted smooth mesh within geometry budget: PIG_Knight
+PASS portrait preserves soft edges: PIG_Knight
+PASS destruction fragments match current sculpt: PIG_Knight
+PASS sculpted smooth mesh within geometry budget: PIG_Botanical
+PASS portrait preserves soft edges: PIG_Botanical
+PASS destruction fragments match current sculpt: PIG_Botanical
+PASS sculpted smooth mesh within geometry budget: PIG_Dragon
+PASS portrait preserves soft edges: PIG_Dragon
+PASS destruction fragments match current sculpt: PIG_Dragon

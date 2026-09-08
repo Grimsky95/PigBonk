@@ -1,0 +1,156 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace PigBonk.Farm.Editor
+{
+    public sealed class FarmImport : AssetPostprocessor
+    {
+        void OnPreprocessModel()
+        {
+            if (!assetPath.StartsWith("Assets/PigBonkGame/Resources/PigBonkGame/Models/")) return;
+            var importer = (ModelImporter)assetImporter;
+            importer.importAnimation = false; importer.importCameras = false; importer.importLights = false;
+            importer.bakeAxisConversion = true; importer.useFileScale = true; importer.globalScale = 1;
+            importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
+            importer.meshCompression = ModelImporterMeshCompression.Off;
+        }
+    }
+    public static class FarmSetup
+    {
+        public const string ScenePath = "Assets/PigBonkGame/Scenes/PigBonkFarm.unity";
+        const string Root = "Assets/PigBonkGame/Resources/PigBonkGame/";
+        [InitializeOnLoadMethod]
+        static void OpenInstalledScene()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (!File.Exists("PigBonkFarm.open") || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return;
+                Prepare();
+                bool dirty = false;
+                for (int i=0;i<SceneManager.sceneCount;i++) dirty |= SceneManager.GetSceneAt(i).isDirty;
+                if (!dirty) EditorSceneManager.OpenScene(ScenePath);
+                EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath,true) }
+                    .Concat(EditorBuildSettings.scenes.Where(s=>s.path!=ScenePath)).ToArray();
+                File.Delete("PigBonkFarm.open");
+            };
+        }
+        [MenuItem("PigBonk/1 - Ouvrir le jeu FARM")]
+        public static void Open()
+        {
+            if (EditorApplication.isPlaying) { Debug.LogWarning("Arrêter Play avant de changer de scène."); return; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Prepare(); EditorSceneManager.OpenScene(ScenePath); Selection.activeObject = GameObject.Find("PIG BONK - FARM");
+        }
+        [MenuItem("PigBonk/Préparer FARM")]
+        public static void Prepare()
+        {
+            Directory.CreateDirectory(Root+"Materials");
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) throw new InvalidOperationException("URP Lit introuvable");
+            foreach (string path in Directory.GetFiles(Root+"Models", "*.fbx"))
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path.Replace('\\','/'));
+                if (prefab == null) throw new InvalidOperationException("FBX non importé : "+path);
+                foreach (var renderer in prefab.GetComponentsInChildren<Renderer>())
+                    foreach (var source in renderer.sharedMaterials)
+                    {
+                        string name = source == null ? "Charcoal" : source.name;
+                        string target = Root+"Materials/"+name+".mat";
+                        if (AssetDatabase.LoadAssetAtPath<Material>(target) != null) continue;
+                        var mat = new Material(shader) { name = name, color = Palette(name) };
+                        mat.SetFloat("_Smoothness", name.Contains("Ceramic") ? .38f : .18f);
+                        mat.SetFloat("_Metallic",name.Contains("Gold")||name.Contains("steel")||name.Contains("Bronze")?.65f:0);
+                        if (name.Contains("Walnut")) { mat.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>(Root+"Textures/Walnut.png"); mat.color=Color.white; }
+                        AssetDatabase.CreateAsset(mat,target);
+                    }
+            }
+            AssetDatabase.SaveAssets();
+            if (!File.Exists(ScenePath))
+            {
+                Directory.CreateDirectory("Assets/PigBonkGame/Scenes");
+                Scene previous=SceneManager.GetActiveScene();
+                Scene scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+                var go=new GameObject("PIG BONK - FARM");SceneManager.MoveGameObjectToScene(go,scene);go.AddComponent<FarmGame>();
+                EditorSceneManager.SaveScene(scene,ScenePath);EditorSceneManager.CloseScene(scene,true);
+                if(previous.IsValid()) SceneManager.SetActiveScene(previous);
+            }
+            Debug.Log("FARM prêt : PigBonk > 1 - Ouvrir le jeu FARM, puis Play.");
+        }
+        static Color Palette(string n)
+        {
+            if(n.Contains("warm coral"))return new Color(.96f,.48f,.43f);
+            if(n.Contains("blush"))return new Color(1,.64f,.58f);
+            if(n.Contains("ear inset"))return new Color(.73f,.28f,.29f);
+            if(n.Contains("ivory"))return new Color(.96f,.90f,.76f);
+            if(n.Contains("Gold"))return new Color(.93f,.57f,.13f);
+            if(n.Contains("Bronze"))return new Color(.43f,.26f,.10f);
+            if(n.Contains("steel"))return new Color(.42f,.48f,.51f);
+            if(n.Contains("iron"))return new Color(.105f,.12f,.125f);
+            if(n.Contains("Orange"))return new Color(.98f,.25f,.075f);
+            if(n.Contains("Crimson"))return new Color(.60f,.045f,.03f);
+            if(n.Contains("paper"))return new Color(.68f,.60f,.43f);
+            if(n.Contains("Coffee"))return new Color(.035f,.016f,.006f);
+            if(n.Contains("Honey"))return new Color(.49f,.28f,.115f);
+            if(n.Contains("straw"))return new Color(.53f,.36f,.12f);
+            if(n.Contains("green"))return new Color(.19f,.29f,.16f);
+            if(n.Contains("foliage"))return new Color(.23f,.29f,.10f);
+            if(n.Contains("earth"))return new Color(.21f,.13f,.075f);
+            return new Color(.035f,.028f,.022f);
+        }
+        // Run only in the isolated validation project via -executeMethod.
+        public static void ValidateUIBatch()
+        {
+            SessionState.SetBool("FarmUIValidation", true);
+            ValidateBatch();
+        }
+        public static void ValidateMotionBatch()
+        {
+            SessionState.SetBool("FarmMotionValidation", true);
+            ValidateBatch();
+        }
+        public static void ValidateBatch()
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(SceneManager.GetActiveScene().path))
+                {
+                    Directory.CreateDirectory("Assets/PigBonkGame/Scenes");
+                    EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), "Assets/PigBonkGame/Scenes/ValidationBootstrap.unity");
+                }
+                Prepare(); FarmRulesChecks.Run();
+                EditorSceneManager.OpenScene(ScenePath);
+                FarmGame game=UnityEngine.Object.FindAnyObjectByType<FarmGame>(); game.validationMode=true;
+                EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
+                foreach(string path in Directory.GetFiles(Root+"Models","*.fbx"))
+                {
+                    var model=AssetDatabase.LoadAssetAtPath<GameObject>(path.Replace('\\','/'));
+                    var renderers=model.GetComponentsInChildren<Renderer>();
+                    if(renderers.Length==0) throw new Exception("Modèle vide : "+path);
+                    var bounds=renderers[0].bounds;foreach(var r in renderers)bounds.Encapsulate(r.bounds);
+                    Debug.Log("FARM BOUNDS "+model.name+" "+bounds);
+                    foreach(var t in model.GetComponentsInChildren<Transform>())if(t.name=="SOCKET_HIT")Debug.Log("FARM SOCKET "+model.name+" "+t.position);
+                }
+                SessionState.SetBool("FarmValidation",true);EditorApplication.playModeStateChanged+=OnPlay;
+                EditorApplication.isPlaying=true;
+            }
+            catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
+        }
+        [InitializeOnLoadMethod]
+        static void Resume(){if(SessionState.GetBool("FarmValidation",false))EditorApplication.playModeStateChanged+=OnPlay;}
+        static void OnPlay(PlayModeStateChange state)
+        {
+            if(state!=PlayModeStateChange.EnteredPlayMode)return;
+            EditorApplication.playModeStateChanged-=OnPlay;
+            var game=UnityEngine.Object.FindAnyObjectByType<FarmGame>();
+            if (SessionState.GetBool("FarmMotionValidation",false)) game.StartCoroutine(FarmMotionChecks.Run(game));
+            else if (SessionState.GetBool("FarmUIValidation",false)) game.StartCoroutine(FarmUIChecks.Run(game));
+            else game.StartCoroutine(new FarmPlayChecks(game).Run());
+        }
+    }
+}
+

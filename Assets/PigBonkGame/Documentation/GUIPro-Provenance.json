@@ -1,0 +1,201 @@
+{
+  "pack": "GUI Pro - Casual Game v4.1.1 (07 May 2025)",
+  "publisher": "Layer Lab",
+  "textures": [
+    {
+      "source": "Background_ScreenDimed_Black.png",
+      "resource": "Background_ScreenDimed_Black",
+      "sha256": "ef4beb7f9fabd8eefb46b55ed2de383eb60b5aa7d3891c5fbd0ede31b718f6ed"
+    },
+    {
+      "source": "BasicFrame_Square.png",
+      "resource": "BasicFrame_Square",
+      "sha256": "10284e83b51c16aeea52506f6b3b50b1bd93798481874780d5361942c53c52e8"
+    },
+    {
+      "source": "BubbleFrame01_White_Arrow.png",
+      "resource": "BubbleFrame01_White_Arrow",
+      "sha256": "223138341e914d0e6b3dd723390b780ebc1e374a3e6689c579157075648237f8"
+    },
+    {
+      "source": "Button03_White_Bg.png",
+      "resource": "Button03_White_Bg",
+      "sha256": "3b64b833df7a6422edc3b110d84519cbafb86f262e7ec44c07050326b408bf10"
+    },
+    {
+      "source": "CardFrame08_White.png",
+      "resource": "CardFrame08_White",
+      "sha256": "c32363ee73f80bba921043771224b3df27ffc974004bcd03709fdd97ca8f4b58"
+    },
+    {
+      "source": "Icon_Bolt.png",
+      "resource": "Icon_Bolt",
+      "sha256": "4abc46cb70a01b5b6c7c020386091ba985398ea757b54f22cbb6c6f77dfcd4ef"
+    },
+    {
+      "source": "Label_Ribbon_White_Bg.png",
+      "resource": "Label_Ribbon_White_Bg",
+      "sha256": "97e096e4daeff62b455edc55785494ca91f19b3c29dcf986d2d21a35213bc7a8"
+    },
+    {
+      "source": "Label_Round02_White.png",
+      "resource": "Label_Round02_White",
+      "sha256": "643c5c454a16ec8a1142f50ae1b6aac1e6feae3b8e3d5a4797d5d03b558906d5"
+    },
+    {
+      "source": "PanelFrame02_Round_White_bg.png",
+      "resource": "PanelFrame02_Round_White_bg",
+      "sha256": "615e734d05791349785feedeebe3cf2f8667304f439ccada49db35a35a72616c"
+    },
+    {
+      "source": "PictoIcon_Close.Png",
+      "resource": "PictoIcon_Close",
+      "sha256": "9927b523070a9b4b5415a30d661acab4a52886466d43e8d629863c4dc67050f1"
+    },
+    {
+      "source": "Pictoicon_Arrow_Backward.Png",
+      "resource": "Pictoicon_Arrow_Backward",
+      "sha256": "98723288475b87645cfb540558cddc49b7603d9db22c3da2ab720d20ecbc49dd"
+    },
+    {
+      "source": "Pictoicon_Arrow_Forward.Png",
+      "resource": "Pictoicon_Arrow_Forward",
+      "sha256": "6a4345336e8b8ef21695d6298f446280ecbcaa8239d6de12e06b965b14dbdb98"
+    },
+    {
+      "source": "Pictoicon_Bank.Png",
+      "resource": "Pictoicon_Bank",
+      "sha256": "00d3442fa735fc9e4cebb3e841e2076df10d387cf561fac043a5c36d097fbbf8"
+    },
+    {
+      "source": "Pictoicon_Battery_1.Png",
+      "resource": "Pictoicon_Battery_1",
+      "sha256": "89f4270140dee9bdfe0b4a4d678a2391333b0190392d6eb3609ea25f5f8650b0"
+    },
+    {
+      "source": "Pictoicon_Battery_3.Png",
+      "resource": "Pictoicon_Battery_3",
+      "sha256": "06bf073c308bb8420fc7cf99f58d85875765fdf1038f8d8f42d32f272f4bad1d"
+    },
+    {
+      "source": "Pictoicon_Boom.Png",
+      "resource": "Pictoicon_Boom",
+      "sha256": "23fdb05079b9b1d705215f20978e4c5d83df20d816b3fbc7510711877c99fa89"
+    },
+    {
+      "source": "PictoIcon_Check.Png",
+      "resource": "Pictoicon_Check",
+      "sha256": "c641bd976dc36eb1ced4fb980322f1997eedce2121162a13c0b7f9693c0da2ec"
+    },
+    {
+      "source": "Pictoicon_Coin_Star.Png",
+      "resource": "Pictoicon_Coin_Star",
+      "sha256": "97a8d1be85c4f0ea4434e698eee8915b21dbf1c32a60b9ca54d9749b8ef86beb"
+    },
+    {
+      "source": "Pictoicon_Fix.Png",
+      "resource": "Pictoicon_Fix",
+      "sha256": "35339fe0fbe50d1cf2d4e54d3cb373439ca02fcb357332ec1d5fa8e631f8fad0"
+    },
+    {
+      "source": "Pictoicon_Gem_Diamond.Png",
+      "resource": "Pictoicon_Gem_Diamond",
+      "sha256": "09b21ff07314f7195230521b6b7d09653ba9a93801d7c4e3f60ee826dc5ad757"
+    },
+    {
+      "source": "Pictoicon_Hammer.Png",
+      "resource": "Pictoicon_Hammer",
+      "sha256": "16014d3dedea1d0848b2020014a19f1e859997c3142b0899043f0c4812cf11ef"
+    },
+    {
+      "source": "Pictoicon_Home_0.Png",
+      "resource": "Pictoicon_Home_0",
+      "sha256": "c50df713b5cb56cd6b9054ec9b93f107c636d1ecb3618bb8991f440026ff474a"
+    },
+    {
+      "source": "Pictoicon_Lock.Png",
+      "resource": "Pictoicon_Lock",
+      "sha256": "4b058be81fe374ed2a99c6cfcb02f32b4cd6f8befa9fc6ffff51579a7e086643"
+    },
+    {
+      "source": "Pictoicon_Moneybag.Png",
+      "resource": "Pictoicon_Moneybag",
+      "sha256": "36e8799293a6064ff10c0968b8efc4ecfd8b74f6e358eb161e6030deba34c2be"
+    },
+    {
+      "source": "Pictoicon_Paper_1.Png",
+      "resource": "Pictoicon_Paper_1",
+      "sha256": "8a930e73ef27a29307fe921e5b496661ec279b995df82f16469f12cb617ab9f2"
+    },
+    {
+      "source": "Pictoicon_Piggy.Png",
+      "resource": "Pictoicon_Piggy",
+      "sha256": "beeeb18631204e1a3a6edf138a7cff2407d21675f6440408cb191392b5530ec0"
+    },
+    {
+      "source": "Pictoicon_Shop_1.Png",
+      "resource": "Pictoicon_Shop_1",
+      "sha256": "e9b5c5e50c1e13892296c7dd0831cc7e801190a4d53caa67513c834044dc50f6"
+    },
+    {
+      "source": "Pictoicon_Stack.Png",
+      "resource": "Pictoicon_Stack",
+      "sha256": "ae16f0c2769f15db4bd01a54a9237cb929753610e5117454e843a61e8d39b1a1"
+    },
+    {
+      "source": "Pictoicon_Target.Png",
+      "resource": "Pictoicon_Target",
+      "sha256": "1fcdca5b0b1e24c1d93429a3d3f65de6d8ab01ce827fbd6e9405d4985c650ad3"
+    },
+    {
+      "source": "Pictoicon_Timer.Png",
+      "resource": "Pictoicon_Timer",
+      "sha256": "49be520ea1bb8d2989a722c720f7e914e9941d555acd5bfe0f885aca24a1f438"
+    },
+    {
+      "source": "Pictoicon_Trophy_0.Png",
+      "resource": "Pictoicon_Trophy_0",
+      "sha256": "a907d0a69c257d7be53c6f8f9336bc9ffd0cbdeeda534be7f2089ff560251cb4"
+    },
+    {
+      "source": "Pictoicon_Water.Png",
+      "resource": "Pictoicon_Water",
+      "sha256": "fe8cd17216384baad4960dd512b46e9e3f60dc2527f0157b650ce2733094c273"
+    },
+    {
+      "source": "Play_Joystick_bg.png",
+      "resource": "Play_Joystick_bg",
+      "sha256": "49dd184964d3ddec2591d99330f26ed5a8f93b421b71812b7a56da15706fc60b"
+    },
+    {
+      "source": "Play_Joystick_handle.png",
+      "resource": "Play_Joystick_handle",
+      "sha256": "b77dafc37f96f3fed434faae67e2d437905e5a89b54ae091daf271297749b3d1"
+    },
+    {
+      "source": "Popoup01~03_White_Bg.png",
+      "resource": "Popoup01~03_White_Bg",
+      "sha256": "5794e22996512ca24532c88ec359cc7e9915e124fc500a7a75f0584e5a6d3a3e"
+    },
+    {
+      "source": "Slider_Basic01_Bg.png",
+      "resource": "Slider_Basic01_Bg",
+      "sha256": "10d871cd398b98bc35d74141c9c959b93dbdc746da9b4ab1812cc654abd65479"
+    },
+    {
+      "source": "Slider_Basic01_Fill_White.png",
+      "resource": "Slider_Basic01_Fill_White",
+      "sha256": "b4f05516c9b31834cde4b3f5f6864fbf3c507a5e92d6712891435a09fccdab75"
+    },
+    {
+      "source": "fx_glow.png",
+      "resource": "fx_glow",
+      "sha256": "597e8cf3f16e124c58aee967cb6ab562753405c5f1e238afcf04d72cd65bd695"
+    },
+    {
+      "source": "fx_star_white.png",
+      "resource": "fx_star_white",
+      "sha256": "8fed535961369c2bfe1ca0ebafa26cea50b0abca7fdedf13cf9cd9f08d461c97"
+    }
+  ]
+}

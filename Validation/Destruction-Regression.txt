@@ -1,0 +1,105 @@
+PASS gem tier at random 0,01
+PASS gem payout included exactly once: 0
+PASS dead target cannot repeat gem payout: 0
+PASS credited loot survives immediate save reload
+PASS gem tier at random 0,14
+PASS gem payout included exactly once: 1
+PASS dead target cannot repeat gem payout: 1
+PASS credited loot survives immediate save reload
+PASS gem tier at random 0,2
+PASS gem payout included exactly once: 2
+PASS dead target cannot repeat gem payout: 2
+PASS credited loot survives immediate save reload
+PASS gem tier at random 0,23
+PASS gem payout included exactly once: 3
+PASS dead target cannot repeat gem payout: 3
+PASS credited loot survives immediate save reload
+PASS gem tier at random 0,4
+PASS gem payout included exactly once: -1
+PASS dead target cannot repeat gem payout: -1
+PASS credited loot survives immediate save reload
+PASS gem tier at random 1
+PASS gem payout included exactly once: -1
+PASS dead target cannot repeat gem payout: -1
+PASS credited loot survives immediate save reload
+PASS income upgrades also apply to gemstones
+PASS loot shader compiles
+PASS authored mesh and palette: CoinGold
+PASS loot uses tabletop scale: CoinGold
+PASS coin lies flat with raised medallion: CoinGold
+PASS authored mesh and palette: CoinSilver
+PASS loot uses tabletop scale: CoinSilver
+PASS coin lies flat with raised medallion: CoinSilver
+PASS authored mesh and palette: GemEmerald
+PASS loot uses tabletop scale: GemEmerald
+PASS authored mesh and palette: GemRuby
+PASS loot uses tabletop scale: GemRuby
+PASS authored mesh and palette: GemSapphire
+PASS loot uses tabletop scale: GemSapphire
+PASS authored mesh and palette: GemDiamond
+PASS loot uses tabletop scale: GemDiamond
+PASS eighteen actual model fragments: PIG_Classic
+PASS costume colors retained: PIG_Classic
+PASS eighteen actual model fragments: PIG_TINY
+PASS costume colors retained: PIG_TINY
+PASS eighteen actual model fragments: PIG_Heavy
+PASS costume colors retained: PIG_Heavy
+PASS eighteen actual model fragments: PIG_Golden
+PASS costume colors retained: PIG_Golden
+PASS eighteen actual model fragments: PIG_Armored
+PASS costume colors retained: PIG_Armored
+PASS eighteen actual model fragments: PIG_Boss
+PASS costume colors retained: PIG_Boss
+PASS eighteen actual model fragments: PIG_Rainbow
+PASS costume colors retained: PIG_Rainbow
+PASS eighteen actual model fragments: PIG_Business
+PASS costume colors retained: PIG_Business
+PASS eighteen actual model fragments: PIG_Clown
+PASS costume colors retained: PIG_Clown
+PASS eighteen actual model fragments: PIG_Manga
+PASS costume colors retained: PIG_Manga
+PASS eighteen actual model fragments: PIG_Pirate
+PASS costume colors retained: PIG_Pirate
+PASS eighteen actual model fragments: PIG_Astronaut
+PASS costume colors retained: PIG_Astronaut
+PASS eighteen actual model fragments: PIG_Robot
+PASS costume colors retained: PIG_Robot
+PASS eighteen actual model fragments: PIG_Knight
+PASS costume colors retained: PIG_Knight
+PASS eighteen actual model fragments: PIG_Botanical
+PASS costume colors retained: PIG_Botanical
+PASS eighteen actual model fragments: PIG_Dragon
+PASS costume colors retained: PIG_Dragon
+PASS destruction launches body fragments, coins, diamond and sparks
+PASS fragments and loot bounce and stay on the table
+PASS flying loot clears and collects into visible stacks
+PASS visual collection never duplicates the monetary reward
+PASS burst stress respects the effect pool limit
+PASS burst stress settles into at most twenty-four coins
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS coin stack remains below seventeen centimeters
+PASS next run resets transient effects and stacks
+PASS actual lethal hammer impact triggers fracture effects
+PASS destruction validation cannot write player save

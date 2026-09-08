@@ -1,0 +1,79 @@
+PASS player save writes disabled during verification
+PASS PIG_Classic has upper and lower leg joints
+PASS PIG_TINY has upper and lower leg joints
+PASS PIG_Heavy has upper and lower leg joints
+PASS PIG_Golden has upper and lower leg joints
+PASS PIG_Armored has upper and lower leg joints
+PASS PIG_Boss has upper and lower leg joints
+PASS PIG_Rainbow has upper and lower leg joints
+PASS PIG_Business has upper and lower leg joints
+PASS PIG_Clown has upper and lower leg joints
+PASS PIG_Manga has upper and lower leg joints
+PASS PIG_Pirate has upper and lower leg joints
+PASS PIG_Astronaut has upper and lower leg joints
+PASS PIG_Robot has upper and lower leg joints
+PASS PIG_Knight has upper and lower leg joints
+PASS PIG_Botanical has upper and lower leg joints
+PASS PIG_Dragon has upper and lower leg joints
+PASS obstacle path uses clear waypoints
+PASS five pigs and automatic strike sequence start together
+PASS joystick remains active during the swing
+PASS held joystick moves aim while auto striking
+PASS hammer repeats without clicks
+PASS pig 0 independently walks across the table
+PASS pig 1 independently walks across the table
+PASS pig 2 independently walks across the table
+PASS pig 3 independently walks across the table
+PASS pig 4 independently walks across the table
+PASS pig avoids props and edges
+PASS pig avoids props and edges
+PASS pig avoids props and edges
+PASS pig avoids props and edges
+PASS pig avoids props and edges
+PASS drop begins at zero stamina
+PASS hammer settles before run summary
+PASS no extra strikes or negative stamina after release
+PASS released hammer lies flat on table
+PASS released hammer remains at tabletop height
+PASS pigs stop at run end
+PASS pigs stop at run end
+PASS pigs stop at run end
+PASS pigs stop at run end
+PASS pigs stop at run end
+PASS hammer mesh CPU data enabled: 0
+PASS hammer mesh CPU data enabled: 0
+PASS hammer mesh CPU data enabled: 0
+PASS hammer 0 actual mesh rests on wood, min=0,0080
+PASS hammer 0 remains inside camera view after release
+PASS hammer mesh CPU data enabled: 1
+PASS hammer mesh CPU data enabled: 1
+PASS hammer mesh CPU data enabled: 1
+PASS hammer mesh CPU data enabled: 1
+PASS hammer 1 actual mesh rests on wood, min=0,0080
+PASS hammer 1 remains inside camera view after release
+PASS hammer mesh CPU data enabled: 2
+PASS hammer mesh CPU data enabled: 2
+PASS hammer mesh CPU data enabled: 2
+PASS hammer mesh CPU data enabled: 2
+PASS hammer 2 actual mesh rests on wood, min=0,0080
+PASS hammer 2 remains inside camera view after release
+PASS hammer mesh CPU data enabled: 3
+PASS hammer mesh CPU data enabled: 3
+PASS hammer mesh CPU data enabled: 3
+PASS hammer mesh CPU data enabled: 3
+PASS hammer 3 actual mesh rests on wood, min=0,0080
+PASS hammer 3 remains inside camera view after release
+PASS hammer mesh CPU data enabled: 4
+PASS hammer mesh CPU data enabled: 4
+PASS hammer mesh CPU data enabled: 4
+PASS hammer mesh CPU data enabled: 4
+PASS hammer mesh CPU data enabled: 4
+PASS hammer 4 actual mesh rests on wood, min=0,0080
+PASS hammer 4 remains inside camera view after release
+PASS hammer mesh CPU data enabled: 5
+PASS hammer mesh CPU data enabled: 5
+PASS hammer mesh CPU data enabled: 5
+PASS hammer mesh CPU data enabled: 5
+PASS hammer 5 actual mesh rests on wood, min=0,0080
+PASS hammer 5 remains inside camera view after release
+PASS heavy hammer consumes final partial stamina and stops at zero

@@ -1,0 +1,41 @@
+PASS rounded display font is bundled and imported
+PASS reading font is bundled; no operating-system font dependency
+PASS production PNG sprite available: FrameMint
+PASS production PNG sprite available: FrameCoral
+PASS production PNG sprite available: FrameBlue
+PASS production PNG sprite available: FrameLocked
+PASS production PNG sprite available: FrameWood
+PASS production PNG sprite available: Backdrop
+PASS production PNG sprite available: Ribbon
+PASS production PNG sprite available: Wordmark
+PASS production PNG sprite available: EnergyRail
+PASS production PNG sprite available: EnergyFill
+PASS pointer reaches COMMENCER UNE RUN
+PASS button uses real distinct normal, pressed and disabled sprite artwork
+PASS button visibly depresses on touch
+PASS button releases without retaining a pressed scale
+PASS text fits allocated panels: Menus 
+PASS text fits allocated panels: Menus 
+PASS redesigned skill menu opens
+PASS ten original skill icons retained
+PASS all ten studio-rendered icons have high-resolution sprites
+PASS text fits allocated panels: Competences 
+PASS pointer reaches Menu tab 1
+PASS top tab opens collection without returning through hub
+PASS collection retains scrolling wooden shelves
+PASS all sixteen pig portraits retained
+PASS text fits allocated panels: Collection cochons 
+PASS bottom shelf stays reachable
+PASS pointer reaches Menu tab 2
+PASS top tab opens shop
+PASS shop cabinet separates hammers and decorations
+PASS twelve item previews retained
+PASS text fits allocated panels: Boutique 
+PASS pointer reaches Acheter • 240 pièces
+PASS text fits allocated panels: Competences 
+PASS text fits allocated panels: Boutique 
+PASS gameplay uses the same art direction
+PASS artwork never blocks aiming on the center of the table
+PASS text fits allocated panels: Run HUD 
+PASS text fits allocated panels: Menus 
+PASS review leaves player save untouched

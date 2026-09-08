@@ -1,0 +1,37 @@
+PASS one animated cartoon skin: PIG_Classic
+PASS new cartoon eyes and pupils imported: PIG_Classic
+PASS one animated cartoon skin: PIG_TINY
+PASS new cartoon eyes and pupils imported: PIG_TINY
+PASS one animated cartoon skin: PIG_Heavy
+PASS new cartoon eyes and pupils imported: PIG_Heavy
+PASS one animated cartoon skin: PIG_Golden
+PASS new cartoon eyes and pupils imported: PIG_Golden
+PASS one animated cartoon skin: PIG_Armored
+PASS new cartoon eyes and pupils imported: PIG_Armored
+PASS one animated cartoon skin: PIG_Boss
+PASS new cartoon eyes and pupils imported: PIG_Boss
+PASS one animated cartoon skin: PIG_Rainbow
+PASS new cartoon eyes and pupils imported: PIG_Rainbow
+PASS one animated cartoon skin: PIG_Business
+PASS new cartoon eyes and pupils imported: PIG_Business
+PASS one animated cartoon skin: PIG_Clown
+PASS new cartoon eyes and pupils imported: PIG_Clown
+PASS one animated cartoon skin: PIG_Manga
+PASS new cartoon eyes and pupils imported: PIG_Manga
+PASS one animated cartoon skin: PIG_Pirate
+PASS new cartoon eyes and pupils imported: PIG_Pirate
+PASS one animated cartoon skin: PIG_Astronaut
+PASS new cartoon eyes and pupils imported: PIG_Astronaut
+PASS one animated cartoon skin: PIG_Robot
+PASS new cartoon eyes and pupils imported: PIG_Robot
+PASS one animated cartoon skin: PIG_Knight
+PASS new cartoon eyes and pupils imported: PIG_Knight
+PASS one animated cartoon skin: PIG_Botanical
+PASS new cartoon eyes and pupils imported: PIG_Botanical
+PASS one animated cartoon skin: PIG_Dragon
+PASS new cartoon eyes and pupils imported: PIG_Dragon
+PASS all arcade costume and face materials are matte and nonmetallic
+PASS cartoon damage shader supported
+PASS GPU cartoon surface renders visible color
+PASS legacy metallic value cannot restore porcelain shine
+PASS surface color stays stable as viewing angle changes

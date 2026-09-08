@@ -1,0 +1,116 @@
+{
+  "items": [
+    {
+      "asset": "PIG_Armored",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Astronaut",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Boss",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Botanical",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Business",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Classic",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Clown",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Dragon",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Golden",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Heavy",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Knight",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Manga",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Pirate",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Rainbow",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_Robot",
+      "floor": 0.1171875
+    },
+    {
+      "asset": "PIG_TINY",
+      "floor": 0.12890625
+    },
+    {
+      "asset": "Anvil",
+      "floor": 0.12053571428571429
+    },
+    {
+      "asset": "Chest",
+      "floor": 0.07142857142857142
+    },
+    {
+      "asset": "Clock",
+      "floor": 0.14285714285714285
+    },
+    {
+      "asset": "Clover",
+      "floor": 0.10267857142857142
+    },
+    {
+      "asset": "Crystal",
+      "floor": 0.08482142857142858
+    },
+    {
+      "asset": "HAMMER_GOLD",
+      "floor": 0.12053571428571429
+    },
+    {
+      "asset": "HAMMER_Orange",
+      "floor": 0.21428571428571427
+    },
+    {
+      "asset": "HAMMER_SLEDGE",
+      "floor": 0.09375
+    },
+    {
+      "asset": "HAMMER_SPIKED",
+      "floor": 0.13839285714285715
+    },
+    {
+      "asset": "HAMMER_Steel",
+      "floor": 0.12946428571428573
+    },
+    {
+      "asset": "HAMMER_Wooden",
+      "floor": 0.13839285714285715
+    },
+    {
+      "asset": "Thermos",
+      "floor": 0.10267857142857142
+    }
+  ]
+}

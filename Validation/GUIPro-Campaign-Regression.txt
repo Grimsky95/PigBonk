@@ -1,0 +1,89 @@
+PASS test session cannot write player saves
+PASS legacy progress preserved; first deadline starts at day four
+PASS one completed run advances exactly one day: 1
+PASS deferral only before the fourth-day deadline: 1
+PASS one completed run advances exactly one day: 2
+PASS deferral only before the fourth-day deadline: 2
+PASS one completed run advances exactly one day: 3
+PASS deferral only before the fourth-day deadline: 3
+PASS one completed run advances exactly one day: 4
+PASS deferral only before the fourth-day deadline: 4
+PASS day five cannot bypass the unpaid bill
+PASS last-day payment accepted and fresh four-day deadline
+PASS water bill increases to 200; three distinct rewards
+PASS pending reward choices survive reload without reroll
+PASS pending reward prevents another run and a duplicate payment
+PASS exactly one bonus applied, once
+PASS selecting bonus allows the next run
+PASS insufficient money never buys or deducts a bill
+PASS bankruptcy resets all campaign progression
+PASS bankruptcy notice precedes fresh day-one campaign
+PASS interest uses opening balance and is credited exactly once
+PASS new species reveals queue in order without duplicates
+PASS acknowledging first reveal keeps the second one
+PASS damage, stamina and critical bonuses affect live rules
+PASS speed, efficiency, area and income bonuses affect live rules
+PASS population bonus affects initial and maximum pigs
+PASS aim orientation turns around the virtual table center
+PASS orientation remains stable at the center
+PASS GUI Pro imported sprite: hammer
+PASS GUI Pro imported sprite: critical
+PASS GUI Pro imported sprite: pigs
+PASS GUI Pro imported sprite: bank
+PASS GUI Pro imported sprite: speed
+PASS GUI Pro imported sprite: battery
+PASS GUI Pro imported sprite: impact
+PASS GUI Pro imported sprite: FrameBlue
+PASS GUI Pro imported sprite: button
+PASS GUI Pro imported sprite: surface
+PASS GUI Pro imported sprite: joystick
+PASS GUI Pro imported sprite: coin
+PASS GUI Pro imported sprite: spark
+PASS GUI Pro imported sprite: vignette
+PASS text fits Menus: 
+PASS pointer reaches COMMENCER · JOUR 1
+PASS GUI Pro button depresses smoothly
+PASS ten original skill branches retained
+PASS text fits Competences: 
+PASS text fits Competences: 
+PASS pointer reaches Acheter · $160
+PASS selecting talent opens anchored details without buying
+PASS talent purchase still applies and unlocks branches
+PASS all sixteen species remain on shelves
+PASS text fits Collection cochons: 
+PASS text fits Collection cochons: 
+PASS last shelf reachable
+PASS six hammers and six decorations retained
+PASS text fits Boutique: 
+PASS text fits Boutique: 
+PASS pointer reaches Acheter · $180
+PASS shop purchase equips hammer
+PASS text fits Boutique: 
+PASS text fits Menus: 
+PASS existing run starts with five pigs
+PASS aim reaches table position (-1.30, 0.00, -1.30)
+PASS aim reaches table position (1.30, 0.00, -1.30)
+PASS aim reaches table position (1.40, 0.00, 1.90)
+PASS aim reaches table position (-1.40, 0.00, 1.90)
+PASS hand rotates progressively from face to side and rear
+PASS hammer cycles repeatedly while moving
+PASS text fits Run HUD: 
+PASS HUD leaves table center available to joystick
+PASS orange countdown completes at impact, resets, and backswing is present
+PASS hammer has continuously interpolated poses
+PASS empty marked area produces wood impact
+PASS marked pig receives damage at hammer contact
+PASS exhausted hammer drops and settles before run ends
+PASS run result advances one day and requires bill decision
+PASS text fits Menus: 
+PASS text fits Menus: 
+PASS pointer reaches Payer $50
+PASS bill button opens reward choice
+PASS text fits Menus: 
+PASS card choice returns to workshop with bonus
+PASS text fits Menus: 
+PASS UI continues through multiple new pig reveals
+PASS text fits Menus: 
+PASS last-day refusal shows actual bankruptcy flow
+PASS fresh game can start after bankruptcy acknowledgement
+PASS real player save and backup remain byte-for-byte unchanged

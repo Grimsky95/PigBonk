@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "name": "Mint_Normal",
+      "x": 25,
+      "y": 704,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Coral_Normal",
+      "x": 537,
+      "y": 704,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Blue_Normal",
+      "x": 1049,
+      "y": 704,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Mint_Pressed",
+      "x": 25,
+      "y": 422,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Coral_Pressed",
+      "x": 537,
+      "y": 422,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Blue_Pressed",
+      "x": 1049,
+      "y": 422,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Mint_Disabled",
+      "x": 25,
+      "y": 109,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Coral_Disabled",
+      "x": 537,
+      "y": 108,
+      "width": 476,
+      "height": 244
+    },
+    {
+      "name": "Blue_Disabled",
+      "x": 1049,
+      "y": 109,
+      "width": 476,
+      "height": 244
+    }
+  ]
+}

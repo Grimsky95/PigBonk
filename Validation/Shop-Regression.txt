@@ -1,0 +1,69 @@
+PASS invalid decor IDs rejected
+PASS unaffordable decoration leaves save unchanged
+PASS decoration 0 charges its exact price
+PASS decoration 0 cannot be charged twice
+PASS decoration 1 charges its exact price
+PASS decoration 1 cannot be charged twice
+PASS decoration 2 charges its exact price
+PASS decoration 2 cannot be charged twice
+PASS decoration 3 charges its exact price
+PASS decoration 3 cannot be charged twice
+PASS decoration 4 charges its exact price
+PASS decoration 4 cannot be charged twice
+PASS decoration 5 charges its exact price
+PASS decoration 5 cannot be charged twice
+PASS six decoration effects apply to real rules
+PASS decorations and coins survive reload
+PASS cannot buy decor during a run
+PASS base stats valid: Bois
+PASS base stats valid: Bonk orange
+PASS base stats valid: Acier
+PASS base stats valid: Masse
+PASS base stats valid: Or
+PASS base stats valid: À pointes
+PASS both shop previews imported: HAMMER_Wooden
+PASS gray item is visible and fully framed: HAMMER_Wooden
+PASS both shop previews imported: HAMMER_Orange
+PASS gray item is visible and fully framed: HAMMER_Orange
+PASS both shop previews imported: HAMMER_Steel
+PASS gray item is visible and fully framed: HAMMER_Steel
+PASS both shop previews imported: HAMMER_SLEDGE
+PASS gray item is visible and fully framed: HAMMER_SLEDGE
+PASS both shop previews imported: HAMMER_GOLD
+PASS gray item is visible and fully framed: HAMMER_GOLD
+PASS both shop previews imported: HAMMER_SPIKED
+PASS gray item is visible and fully framed: HAMMER_SPIKED
+PASS both shop previews imported: Clover
+PASS gray item is visible and fully framed: Clover
+PASS both shop previews imported: Clock
+PASS gray item is visible and fully framed: Clock
+PASS both shop previews imported: Thermos
+PASS gray item is visible and fully framed: Thermos
+PASS both shop previews imported: Chest
+PASS gray item is visible and fully framed: Chest
+PASS both shop previews imported: Crystal
+PASS gray item is visible and fully framed: Crystal
+PASS both shop previews imported: Anvil
+PASS gray item is visible and fully framed: Anvil
+PASS actual shop shows six hammers and six decors side by side
+PASS gray hammer can be inspected and purchased
+PASS real shop purchase equips hammer and charges once
+PASS owned hammer equips for free
+PASS all purchased decorations appear on actual table
+PASS navigation avoids purchased decoration 0
+PASS navigation avoids purchased decoration 1
+PASS navigation avoids purchased decoration 2
+PASS navigation avoids purchased decoration 3
+PASS navigation avoids purchased decoration 4
+PASS navigation avoids purchased decoration 5
+PASS pig world size reduced by exactly 25 percent
+PASS classic base movement speed increased by exactly 35 percent
+PASS movement has bounded frame displacement and rotation
+PASS pig 0 moves independently around decorated table
+PASS pig 1 moves independently around decorated table
+PASS pig 2 moves independently around decorated table
+PASS pig 3 moves independently around decorated table
+PASS pig 4 moves independently around decorated table
+PASS pigs stay clear of props, purchased objects and table edges
+PASS head-on pigs pass each other without overlap or permanent blockage; closest=0,443
+PASS test restores baseline and never writes player save

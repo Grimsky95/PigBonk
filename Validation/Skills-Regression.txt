@@ -1,0 +1,44 @@
+PASS legacy bonuses preserved without spending coins
+PASS ten permanent unique skill IDs
+PASS invalid and locked purchases rejected
+PASS insufficient funds do not mutate save
+PASS root purchase applies damage and exact cost
+PASS owned skill cannot charge twice
+PASS root opens two children, grandchildren remain locked
+PASS buy node 1 exactly once
+PASS buy node 2 exactly once
+PASS buy node 3 exactly once
+PASS buy node 4 exactly once
+PASS buy node 5 exactly once
+PASS buy node 6 exactly once
+PASS buy node 7 exactly once
+PASS buy node 8 exactly once
+PASS buy node 9 exactly once
+PASS damage endurance critical and income bonuses apply
+PASS impact area and separate population bonuses apply
+PASS all purchases and balance survive JSON reload
+PASS orphan and unknown save bits sanitized
+PASS purchases blocked during active run
+PASS 15 percent discount retains fractional stamina through final hit
+PASS seven pigs at upgraded run start
+PASS arrivals stop at ten-pig cap
+PASS no arrivals after exhaustion
+PASS actual menu has ten vector icons
+PASS rendered icon geometry: hammer
+PASS rendered icon geometry: impact
+PASS rendered icon geometry: battery
+PASS rendered icon geometry: critical
+PASS rendered icon geometry: power
+PASS rendered icon geometry: pigs
+PASS rendered icon geometry: efficiency
+PASS rendered icon geometry: critical2
+PASS rendered icon geometry: coins
+PASS rendered icon geometry: table
+PASS locked node can be inspected but not purchased
+PASS root has active purchase button
+PASS real purchase button applies bonus and becomes acquired
+PASS child button unlocked immediately after root purchase
+PASS all ten skills purchasable through actual UI
+PASS actual run starts with seven pigs and widened collision area
+PASS actual run fills additional places over time
+PASS UI test finishes without player save writes

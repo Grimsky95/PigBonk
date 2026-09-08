@@ -1,0 +1,401 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+
+namespace PigBonk.Farm
+{
+    public sealed class FarmGame : MonoBehaviour
+    {
+        public FarmRules Rules { get; private set; }
+        public bool Busy { get; private set; }
+        public Camera View { get; private set; }
+        public Vector3 Aim { get; private set; } = new Vector3(0, 0, .35f);
+        public bool validationMode;
+        Transform pig, hammer, socket, marker;
+        BoxCollider pigCollider;
+        Vector3 socketOffset, pigScale;
+        RectTransform safe, modal, hud;
+        CanvasScaler scaler;
+        FarmJoystick stick;
+        Text bank, progress, hpText, energyText, hint, kills;
+        Image hpFill, energyFill;
+        AudioSource sound;
+        AudioClip bonk, miss, crack;
+        readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
+        readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
+        float messageUntil;
+        Vector3 cameraHome = new Vector3(0, 7.8f, -6.1f);
+        const string SaveKey = "PigBonk.Farm.v1";
+        static readonly Color Cream = new Color(.96f, .90f, .78f);
+        static readonly Color Gold = new Color(1f, .68f, .22f);
+        static readonly Color Panel = new Color(.075f, .055f, .043f, .97f);
+
+        void Awake()
+        {
+            Rules = new FarmRules(validationMode ? new FarmSave() : ReadSave());
+            Screen.orientation = ScreenOrientation.Portrait; Application.targetFrameRate = 60;
+            BuildWorld(); BuildUI(); Fit(); SpawnPig(); EquipVisual(); ShowHub();
+        }
+        FarmSave ReadSave()
+        {
+            foreach (string key in new[] { SaveKey, SaveKey + ".backup" })
+                try
+                {
+                    if (!PlayerPrefs.HasKey(key)) continue;
+                    FarmSave save = JsonUtility.FromJson<FarmSave>(PlayerPrefs.GetString(key));
+                    if (save != null && save.version == 1) { save.Sanitize(); return save; }
+                }
+                catch (Exception e) { Debug.LogWarning("Sauvegarde FARM illisible : " + e.Message); }
+            return new FarmSave();
+        }
+        public void Persist()
+        {
+            if (validationMode) return;
+            // Two copies of the current committed state; awarded coins never wait for the summary.
+            string json = JsonUtility.ToJson(Rules.Save);
+            PlayerPrefs.SetString(SaveKey, json); PlayerPrefs.SetString(SaveKey + ".backup", json); PlayerPrefs.Save();
+        }
+        Material MaterialFor(string name)
+        {
+            name = name.Replace(" (Instance)", "");
+            if (materials.TryGetValue(name, out Material found)) return found;
+            Material authored = Resources.Load<Material>("PigBonkGame/Materials/" + name);
+            if (authored == null) throw new InvalidOperationException("Matériau FARM manquant : " + name + ". Utiliser PigBonk > Préparer FARM.");
+            materials[name] = authored; return authored;
+        }
+        Transform Model(string asset, Vector3 pos, float yaw = 0, float scale = 1)
+        {
+            GameObject prefab = Resources.Load<GameObject>("PigBonkGame/Models/" + asset);
+            if (prefab == null) throw new InvalidOperationException("Asset FARM manquant : " + asset);
+            Transform root = new GameObject(asset).transform; root.SetParent(transform, false);
+            Transform model = Instantiate(prefab, root).transform;
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>())
+            {
+                Material[] set = renderer.sharedMaterials;
+                for (int i = 0; i < set.Length; i++) set[i] = MaterialFor(set[i] == null ? "Charcoal" : set[i].name);
+                renderer.sharedMaterials = set;
+            }
+            root.localPosition = pos; root.localRotation = Quaternion.Euler(0, yaw, 0); root.localScale = Vector3.one * scale;
+            return root;
+        }
+        void BuildWorld()
+        {
+            View = new GameObject("FARM Portrait POV", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
+            View.transform.SetParent(transform, false); View.tag = "MainCamera";
+            View.transform.localPosition = cameraHome; View.transform.LookAt(new Vector3(0, .1f, 0));
+            View.fieldOfView = 39; View.nearClipPlane = .05f; View.farClipPlane = 50;
+            View.clearFlags = CameraClearFlags.SolidColor; View.backgroundColor = new Color(.018f, .012f, .008f);
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(.32f, .28f, .25f); RenderSettings.fog = false;
+            Light key = new GameObject("Lampe chaude", typeof(Light)).GetComponent<Light>(); key.transform.SetParent(transform, false);
+            key.type = LightType.Directional; key.transform.rotation = Quaternion.Euler(52, -35, 0);
+            key.intensity = 1.5f; key.color = new Color(1, .81f, .66f); key.shadows = LightShadows.Soft;
+            key.shadowBias = .018f; key.shadowNormalBias = .08f;
+            Light fill = new GameObject("Reflet atelier", typeof(Light)).GetComponent<Light>(); fill.transform.SetParent(transform, false);
+            fill.type = LightType.Point; fill.transform.localPosition = new Vector3(2, 3, -1);
+            fill.range = 9; fill.intensity = 2; fill.color = new Color(.65f, .72f, .83f);
+            Model("TABLE_FARM_WORKBENCH", Vector3.zero);
+            Model("ENV_BarnWall", new Vector3(0, -.4f, 2.85f), 0, 1.6f);
+            Model("PROP_DeskLamp", new Vector3(-1.42f, 0, 1.98f));
+            Model("PROP_Radio", new Vector3(1.35f, 0, 1.94f), -12, .8f);
+            Model("PROP_CoffeeMug", new Vector3(1.44f, 0, -1.5f), -20);
+            Model("PROP_Papers", new Vector3(-1.37f, .01f, -1.55f), 18);
+            Model("PROP_CoinTray", new Vector3(1.45f, 0, -.55f));
+            Model("ENV_FARM_CRATE", new Vector3(-2.18f, -1.3f, 1.85f));
+            Model("ENV_FARM_HAYBALE", new Vector3(2.16f, -.6f, 2.02f));
+            Model("ENV_FARM_BARREL", new Vector3(2.23f, -1.3f, .9f));
+            GameObject floor = GameObject.CreatePrimitive(PrimitiveType.Cube); floor.name = "Sol sombre"; floor.transform.SetParent(transform, false);
+            floor.transform.localPosition = new Vector3(0, -1.4f, 0); floor.transform.localScale = new Vector3(20, .1f, 20);
+            floor.GetComponent<Renderer>().sharedMaterial = MaterialFor("Charcoal"); Destroy(floor.GetComponent<Collider>());
+            var line = new GameObject("Point de frappe", typeof(LineRenderer)).GetComponent<LineRenderer>();
+            marker = line.transform; marker.SetParent(transform, false); line.useWorldSpace = false;
+            line.loop = true; line.positionCount = 48; line.widthMultiplier = .012f; line.sharedMaterial = MaterialFor("Gold");
+            for (int i = 0; i < 48; i++) { float a = i * Mathf.PI / 24; line.SetPosition(i, new Vector3(Mathf.Cos(a) * .18f, 0, Mathf.Sin(a) * .18f)); }
+            sound = gameObject.AddComponent<AudioSource>(); bonk = Tone(150, .15f, false); miss = Tone(70, .09f, false); crack = Tone(310, .25f, true);
+        }
+        void SpawnPig()
+        {
+            if (pig != null) { pig.gameObject.SetActive(false); Destroy(pig.gameObject); }
+            pig = Model(FarmRules.PigAssets[Rules.PigType], new Vector3(0, 0, .35f), -15, 1.12f);
+            pigScale = pig.localScale;
+            Bounds bounds = new Bounds(); bool first = true;
+            foreach (Renderer r in pig.GetComponentsInChildren<Renderer>()) { if (first) { bounds = r.bounds; first = false; } else bounds.Encapsulate(r.bounds); }
+            pigCollider = pig.gameObject.AddComponent<BoxCollider>();
+            pigCollider.center = pig.InverseTransformPoint(bounds.center);
+            pigCollider.size = new Vector3(.75f, .7f, .9f);
+        }
+        public void EquipVisual()
+        {
+            if (hammer != null) Destroy(hammer.gameObject);
+            hammer = Model(Rules.Hammer.Asset, Vector3.zero);
+            socket = null;
+            foreach (Transform t in hammer.GetComponentsInChildren<Transform>()) if (t.name == "SOCKET_HIT") { socket = t; break; }
+            if (socket == null) throw new InvalidOperationException("SOCKET_HIT manquant sur " + Rules.Hammer.Asset);
+            socketOffset = hammer.InverseTransformPoint(socket.position);
+            Pose(Aim + new Vector3(.8f, .95f, -.75f), Quaternion.Euler(-25, -18, -12));
+        }
+        void Pose(Vector3 head, Quaternion rotation)
+        { hammer.localRotation = rotation; hammer.localPosition = head - rotation * socketOffset; }
+        void Fit()
+        {
+            float aspect = (float)Screen.width / Mathf.Max(1, Screen.height), target = 9f / 16;
+            View.rect = aspect > target ? new Rect((1-target/aspect)/2, 0, target/aspect, 1) : new Rect(0, (1-aspect/target)/2, 1, aspect/target);
+            scaler.scaleFactor = Mathf.Max(.01f, View.pixelHeight / 1920);
+            Rect pixels = View.pixelRect, area = Screen.safeArea;
+            safe.anchorMin = new Vector2(Mathf.Clamp01((area.xMin-pixels.xMin)/pixels.width), Mathf.Clamp01((area.yMin-pixels.yMin)/pixels.height));
+            safe.anchorMax = new Vector2(Mathf.Clamp01((area.xMax-pixels.xMin)/pixels.width), Mathf.Clamp01((area.yMax-pixels.yMin)/pixels.height));
+            safe.offsetMin = safe.offsetMax = Vector2.zero;
+        }
+        void Update()
+        {
+            Fit(); RefreshHUD();
+            if (Busy || !Rules.Active) return;
+            Vector2 input = stick.Value;
+            if (Keyboard.current != null)
+            {
+                input.x += (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed || Keyboard.current.qKey.isPressed ? 1 : 0);
+                input.y += (Keyboard.current.wKey.isPressed || Keyboard.current.zKey.isPressed ? 1 : 0) - (Keyboard.current.sKey.isPressed ? 1 : 0);
+                if (Keyboard.current.spaceKey.wasPressedThisFrame) TryStrike();
+            }
+            if (Busy) return;
+            Aim += new Vector3(input.x, 0, input.y) * 2.2f * Time.deltaTime;
+            Aim = new Vector3(Mathf.Clamp(Aim.x, -1.2f, 1.2f), 0, Mathf.Clamp(Aim.z, -1.75f, 1.8f));
+            Pose(Aim + new Vector3(.8f, .95f, -.75f), Quaternion.Euler(-25, -18, -12));
+            marker.localPosition = Aim + Vector3.up * .025f;
+            if (Time.time > messageUntil) hint.text = "Glisse pour viser · Relâche pour frapper";
+        }
+        public void StartRun()
+        {
+            if (!Rules.Start()) return;
+            ClearModal(); hud.gameObject.SetActive(true); stick.AcceptInput = true;
+            Aim = new Vector3(0, 0, .35f); SpawnPig(); marker.gameObject.SetActive(true); Persist();
+        }
+        public void TryStrike()
+        {
+            if (!Rules.Active || Busy) return;
+            if (Rules.Exhausted) { FinishRun(); return; }
+            StartCoroutine(Strike());
+        }
+        IEnumerator Strike()
+        {
+            Busy = true; stick.Cancel(); stick.AcceptInput = false;
+            Vector3 target = Aim, start = socket.position;
+            Vector3 raised = target + new Vector3(.13f, 1.9f, -.3f);
+            Quaternion rest = Quaternion.Euler(-25, -18, -12), lift = Quaternion.Euler(-62, -12, -12);
+            yield return HammerMove(start, raised, rest, lift, .10f);
+            // Sweep only the actual striking head, then resolve one transaction per swing.
+            bool contact = false; Vector3 previous = raised;
+            for (float e = 0; e < .14f;)
+            {
+                e += Time.deltaTime; float t = Mathf.Clamp01(e / .14f);
+                Vector3 next = Vector3.Lerp(raised, target + Vector3.up * .22f, t * t);
+                Physics.SyncTransforms();
+                Bounds swept = new Bounds(previous, Vector3.one * .24f); swept.Encapsulate(new Bounds(next, Vector3.one * .24f));
+                if (pigCollider != null && swept.Intersects(pigCollider.bounds)) contact = true;
+                Pose(next, Quaternion.Slerp(lift, Quaternion.identity, t)); previous = next; yield return null;
+            }
+            HitResult result = Rules.Strike(contact, UnityEngine.Random.value); Persist();
+            sound.PlayOneShot(contact ? (result.Killed ? crack : bonk) : miss);
+            hint.text = contact ? (result.Critical ? "CRITIQUE !" : "BONK !") : "À côté !"; messageUntil = Time.time + .9f;
+            if (contact)
+            {
+                StartCoroutine(FloatDamage(result)); StartCoroutine(Shake(result.Critical));
+                if (Application.isMobilePlatform && !validationMode) Handheld.Vibrate();
+                if (result.Killed) { Burst(true); pig.gameObject.SetActive(false); pigCollider = null; }
+                else { StartCoroutine(React(pig, Rules.PigType)); Burst(false); }
+            }
+            yield return new WaitForSeconds(.045f);
+            yield return HammerMove(previous, target + new Vector3(.8f, .95f, -.75f), Quaternion.identity, rest, .19f);
+            Busy = false;
+            if (Rules.Exhausted) FinishRun();
+            else { if (result.Killed && Rules.NextPig()) SpawnPig(); stick.AcceptInput = true; }
+        }
+        IEnumerator HammerMove(Vector3 a, Vector3 b, Quaternion ra, Quaternion rb, float duration)
+        {
+            for (float e = 0; e < duration;)
+            { e += Time.deltaTime; float t = Mathf.SmoothStep(0, 1, Mathf.Clamp01(e/duration)); Pose(Vector3.Lerp(a,b,t), Quaternion.Slerp(ra,rb,t)); yield return null; }
+        }
+        IEnumerator React(Transform target, int type)
+        {
+            Vector3 normal = pigScale; float amplitude = type == 5 ? .12f : type == 2 || type == 4 ? .2f : .32f;
+            for (float t = 0; t < .24f && target != null; t += Time.deltaTime)
+            { float s = Mathf.Sin(t / .24f * Mathf.PI) * amplitude; target.localScale = Vector3.Scale(normal, new Vector3(1+s*.5f, 1-s, 1+s*.5f)); yield return null; }
+            if (target != null) target.localScale = normal;
+        }
+        void Burst(bool death)
+        {
+            Vector3 origin = new Vector3(0, .5f, .35f);
+            if (death)
+            {
+                Transform fragments = Model("FX_CeramicShards", origin);
+                foreach (Renderer r in fragments.GetComponentsInChildren<Renderer>()) StartCoroutine(Fly(r.transform, new Vector3(UnityEngine.Random.Range(-1.6f,1.6f), UnityEngine.Random.Range(1.4f,2.8f), UnityEngine.Random.Range(-1.5f,1.5f)), .65f));
+                Destroy(fragments.gameObject, .8f);
+                for (int i = 0; i < 7; i++)
+                { Transform coin = Model("REWARD_Coin", origin, 0, .75f); StartCoroutine(Fly(coin, new Vector3(UnityEngine.Random.Range(-1.4f,1.4f), UnityEngine.Random.Range(2f,3.4f), UnityEngine.Random.Range(-1,1)), .8f)); Destroy(coin.gameObject, .9f); }
+            }
+            else
+            { Transform star = Model("FX_ImpactStar", origin + Vector3.up * .2f, 0, .4f); Destroy(star.gameObject, .13f); }
+        }
+        IEnumerator Fly(Transform t, Vector3 velocity, float duration)
+        {
+            Vector3 scale = t.localScale;
+            for (float e = 0; e < duration && t != null; e += Time.deltaTime)
+            { velocity += Vector3.down * 6 * Time.deltaTime; t.position += velocity * Time.deltaTime; t.Rotate(120*Time.deltaTime, 240*Time.deltaTime, 80*Time.deltaTime); t.localScale = scale * Mathf.Clamp01((duration-e)*5); yield return null; }
+        }
+        IEnumerator Shake(bool critical)
+        {
+            for (float e = 0; e < .12f; e += Time.deltaTime)
+            { View.transform.localPosition = cameraHome + new Vector3(Mathf.Sin(e*170), Mathf.Cos(e*110), 0) * (critical ? .05f : .023f) * (1-e/.12f); yield return null; }
+            View.transform.localPosition = cameraHome;
+        }
+        AudioClip Tone(float hz, float duration, bool noise)
+        {
+            const int rate = 22050; var data = new float[(int)(rate*duration)]; var rng = new System.Random(17);
+            for (int i=0;i<data.Length;i++) { float t=(float)i/rate; data[i]=(Mathf.Sin(2*Mathf.PI*hz*t)*(1-t/duration)+(noise ? (float)(rng.NextDouble()*2-1)*.5f : 0))*Mathf.Exp(-t*20)*.45f; }
+            AudioClip clip=AudioClip.Create("FARM impact",data.Length,1,rate,false); clip.SetData(data,0); owned.Add(clip); return clip;
+        }
+        public void FinishRun()
+        {
+            if (Busy || !Rules.End()) return;
+            stick.Cancel(); stick.AcceptInput = false; marker.gameObject.SetActive(false); hud.gameObject.SetActive(false); Persist();
+            ClearModal(); Card(modal, "Bilan", 920, 810, 0, -140);
+            Label(modal, "RUN TERMINÉE", 0, 155, 46, 900);
+            Label(modal, "+ " + Rules.Money + " PIÈCES", 0, 65, 72, 900, Gold);
+            Label(modal, Rules.Kills + " cochons cassés     ·     " + Rules.Hits + " frappes", 0, -45, 32, 900);
+            Label(modal, Rules.Crits + " critiques     ·     Record : " + Rules.Save.bestRun, 0, -110, 32, 900);
+            Label(modal, "Tes gains sont sauvegardés.", 0, -215, 27, 900);
+            Button(modal, "RETOUR À L’ATELIER", 0, -365, 740, 104, ShowHub);
+        }
+        void OnApplicationPause(bool pause) { if (pause) { stick?.Cancel(); if (Rules != null) Persist(); } }
+        void OnApplicationFocus(bool focus) { if (!focus) stick?.Cancel(); }
+        void OnDestroy() { if (Rules != null) { Rules.End(); Persist(); } foreach (var item in owned) if (item != null) Destroy(item); }
+
+        void BuildUI()
+        {
+            var events = new GameObject("FARM Input", typeof(EventSystem), typeof(InputSystemUIInputModule)); events.transform.SetParent(transform, false);
+            Canvas canvas = new GameObject("FARM Interface", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)).GetComponent<Canvas>(); canvas.transform.SetParent(transform, false);
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = View; canvas.planeDistance = .4f;
+            scaler = canvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
+            safe = Rect(canvas.transform, "Safe area"); Stretch(safe);
+            var zone = Rect(safe, "Glisser pour viser"); Stretch(zone); zone.gameObject.AddComponent<Image>().color = Color.clear;
+            stick = zone.gameObject.AddComponent<FarmJoystick>(); stick.Released += TryStrike; stick.AcceptInput = false;
+            Card(safe, "Bandeau", 1080, 210, 0, -105, true);
+            Label(safe, "PIG BONK", -220, -75, 46, 540, Cream, true);
+            bank = Label(safe, "", 300, -75, 34, 400, Gold, true);
+            progress = Label(safe, "", 0, -153, 26, 1000, Cream, true);
+            hud = Rect(safe, "Run HUD"); Stretch(hud);
+            energyText = Label(hud, "", 0, -245, 30, 950, Cream, true);
+            energyFill = Bar(hud, -290, Gold);
+            hpText = Label(hud, "", 0, -375, 30, 950, Cream, true);
+            hpFill = Bar(hud, -420, new Color(.96f,.43f,.40f));
+            kills = Label(hud, "", 0, -485, 25, 950, Cream, true);
+            hint = Label(hud, "Glisse pour viser · Relâche pour frapper", 0, 130, 29, 1000, Cream, false, true);
+            Button(hud, "TERMINER LA RUN", 0, 55, 410, 62, () => { if (!Busy) FinishRun(); }, false, true);
+            modal = Rect(safe, "Menus"); Stretch(modal);
+        }
+        void RefreshHUD()
+        {
+            bank.text = Rules.Save.coins + " PIÈCES";
+            progress.text = "FARM  /  L’ATELIER     ·     " + Mathf.Min(100, Rules.Save.totalKills) + " / 100 COCHONS";
+            if (!Rules.Active) return;
+            energyText.text = "ENDURANCE  " + Rules.Energy + " / " + Rules.Capacity + "     ·     −" + Rules.Hammer.Cost + " / frappe";
+            energyFill.fillAmount = (float)Rules.Energy / Rules.Capacity;
+            hpText.text = FarmRules.PigNames[Rules.PigType] + "  #" + (Rules.Kills+1) + "     " + Rules.HP + " / " + Rules.MaxHP + " HP";
+            hpFill.fillAmount = Mathf.MoveTowards(hpFill.fillAmount, (float)Rules.HP / Rules.MaxHP, Time.deltaTime*3);
+            kills.text = Rules.Kills + " cassés     ·     +" + Rules.Money + " pièces     ·     " + Rules.Damage + " dégâts";
+        }
+        void ClearModal() { foreach (Transform t in modal) { t.gameObject.SetActive(false); Destroy(t.gameObject); } }
+        public void ShowHub()
+        {
+            ClearModal(); hud.gameObject.SetActive(false); marker.gameObject.SetActive(false); stick.AcceptInput = false;
+            if (pig == null || !pig.gameObject.activeSelf) SpawnPig();
+            Card(modal, "Atelier", 1000, 540, 0, 285, false, true);
+            Label(modal, "UNE BONNE JOURNÉE POUR TOUT CASSER.", 0, 492, 27, 970, Cream, false, true);
+            Label(modal, Rules.Hammer.Name + "  ·  " + Rules.Damage + " dégâts  ·  " + Rules.Capacity + " endurance", 0, 435, 29, 950, Gold, false, true);
+            Button(modal, "COMMENCER UNE RUN", 0, 324, 900, 110, StartRun, false, true);
+            Button(modal, "AMÉLIORATIONS", -230, 210, 435, 85, ShowSkills, false, true);
+            Button(modal, "MARTEAUX", 230, 210, 435, 85, ShowHammers, false, true);
+            Button(modal, "PROGRESSION & RECORDS", 0, 105, 900, 72, ShowRecords, false, true);
+        }
+        void Page(string title)
+        {
+            ClearModal(); Card(modal, title, 1010, 1470, 0, -85);
+            Label(modal, title, 0, 560, 44, 950);
+            Button(modal, "RETOUR", 0, -720, 860, 86, ShowHub);
+        }
+        public void ShowSkills()
+        {
+            Page("AMÉLIORATIONS");
+            string[] titles = { "FORCE", "ENDURANCE", "CRITIQUE", "REVENUS" };
+            string[] values = { Rules.Damage + " → " + (Rules.Damage+2) + " dégâts", Rules.Capacity + " → " + (Rules.Capacity+10) + " par run", Rules.CritChance.ToString("P0") + " → " + (Rules.CritChance+.02).ToString("P0") + " de chance", "+" + (Rules.Save.income*10) + "% → +" + ((Rules.Save.income+1)*10) + "% de pièces" };
+            for (int i=0;i<4;i++)
+            {
+                int branch=i; float y=375-i*235; bool max=Rules.Level(i)>=Rules.MaxLevel(i);
+                Label(modal, titles[i]+"  ·  NIV. "+Rules.Level(i), 0, y, 31, 930, Gold);
+                Label(modal, max ? "Niveau maximum" : values[i], 0, y-48, 27, 930);
+                Button(modal, max ? "MAXIMUM" : "AMÉLIORER  ·  "+Rules.UpgradeCost(i)+" pièces", 0, y-112, 820, 72, () => { if(Rules.Upgrade(branch)) { Persist(); ShowSkills(); } }, interactable:!max&&Rules.Save.coins>=Rules.UpgradeCost(i));
+            }
+        }
+        public void ShowHammers()
+        {
+            Page("LES MARTEAUX");
+            for(int i=0;i<FarmRules.Hammers.Length;i++)
+            {
+                int index=i; var h=FarmRules.Hammers[i]; float y=407-i*175;
+                bool has=(Rules.Save.owned&(1<<i))!=0, selected=Rules.Save.equipped==i;
+                Label(modal,h.Name+"   /   "+h.Damage+" dégâts · −"+h.Cost+" endurance"+(h.Income>1?" · +60% pièces":""),0,y,27,960);
+                Button(modal,selected?"ÉQUIPÉ":has?"ÉQUIPER":"ACHETER  ·  "+h.Price+" pièces",0,y-66,820,68,()=>{ if(Rules.Equip(index)){Persist();EquipVisual();ShowHammers();} },interactable:!selected&&(has||Rules.Save.coins>=h.Price));
+            }
+        }
+        public void ShowRecords()
+        {
+            Page("FARM & RECORDS"); var s=Rules.Save;
+            Label(modal,Mathf.Min(100,s.totalKills)+" / 100 COCHONS",0,395,42,950,Gold);
+            Label(modal,"Objectif cumulé entre tes runs",0,325,27,950);
+            Label(modal,"Record de run : "+s.bestRun+" cochons\n\nTotal cassés : "+s.totalKills+"  ·  Boss : "+s.bosses+"\n\nFrappes : "+s.totalHits+"  ·  Critiques : "+s.totalCrits+"\n\nPièces gagnées : "+s.earned,0,85,30,940,height:350);
+            Label(modal,"COFFRE FARM\n500 pièces + marteau en or",0,-235,33,940,Gold,height:115);
+            Button(modal,s.chestClaimed?"COFFRE RÉCUPÉRÉ":s.totalKills>=100?"OUVRIR LE COFFRE":"CASSER 100 COCHONS",0,-355,850,90,()=>{if(Rules.ClaimChest()){Persist();ShowRecords();}},interactable:s.totalKills>=100&&!s.chestClaimed);
+            Label(modal,"Continue à améliorer ton atelier après les 100 cochons.",0,-495,25,960);
+        }
+        IEnumerator FloatDamage(HitResult result)
+        {
+            Text text=Label(hud,(result.Critical?"CRIT !  ":"")+"−"+result.Damage+(result.Killed?"\n+"+result.Reward+" pièces":""),0,20,result.Critical?62:48,900,result.Critical?Gold:Cream,height:160);
+            for(float e=0;e<.72f;e+=Time.deltaTime){text.rectTransform.anchoredPosition=new Vector2(0,20+e*180);Color c=text.color;c.a=Mathf.Clamp01((.72f-e)*3);text.color=c;yield return null;}
+            Destroy(text.gameObject);
+        }
+        static RectTransform Rect(Transform parent,string name)
+        {var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);return r;}
+        static void Stretch(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;}
+        static void Place(RectTransform r,float x,float y,float w,float h,bool top=false,bool bottom=false)
+        {r.anchorMin=r.anchorMax=new Vector2(.5f,top?1:bottom?0:.5f);r.pivot=Vector2.one*.5f;r.anchoredPosition=new Vector2(x,y);r.sizeDelta=new Vector2(w,h);}
+        static Image Card(Transform p,string name,float w,float h,float x,float y,bool top=false,bool bottom=false)
+        {var r=Rect(p,name);Place(r,x,y,w,h,top,bottom);var im=r.gameObject.AddComponent<Image>();im.color=Panel;im.raycastTarget=true;return im;}
+        static Text Label(Transform p,string text,float x,float y,int size,float width,Color? color=null,bool top=false,bool bottom=false,float height=70)
+        {
+            var r=Rect(p,text);Place(r,x,y,width,height,top,bottom);Text t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.text=text;t.fontSize=size;t.verticalOverflow=VerticalWrapMode.Overflow;t.alignment=TextAnchor.MiddleCenter;t.color=color??Cream;t.raycastTarget=false;
+            var shadow=r.gameObject.AddComponent<Shadow>();shadow.effectColor=new Color(0,0,0,.7f);shadow.effectDistance=new Vector2(1,-2);return t;
+        }
+        static void Button(Transform p,string text,float x,float y,float w,float h,Action action,bool top=false,bool bottom=false,bool interactable=true)
+        {
+            Image im=Card(p,text,w,h,x,y,top,bottom);im.color=new Color(.57f,.29f,.085f);
+            var b=im.gameObject.AddComponent<Button>();b.targetGraphic=im;b.interactable=interactable;b.onClick.AddListener(()=>action());
+            var c=b.colors;c.normalColor=Color.white;c.highlightedColor=new Color(1,.9f,.7f);c.pressedColor=new Color(.75f,.65f,.5f);c.disabledColor=new Color(.38f,.35f,.3f,.8f);b.colors=c;
+            Label(im.transform,text,0,0,28,w-20,height:h-4);
+        }
+        Image Bar(Transform p,float y,Color color)
+        {
+            Card(p,"Jauge",860,17,0,y,true);Image im=Card(p,"Remplissage",860,17,0,y,true);im.color=color;im.raycastTarget=false;
+            Sprite sprite=Sprite.Create(Texture2D.whiteTexture,new Rect(0,0,2,2),Vector2.zero);owned.Add(sprite);
+            im.sprite=sprite;im.type=Image.Type.Filled;im.fillMethod=Image.FillMethod.Horizontal;return im;
+        }
+    }
+}
+
+
+
