@@ -7,7 +7,15 @@ workflows:
     environment:
       xcode: latest
 
-    scripts:
+        scripts:
+      - name: Fix Unity script permissions
+        script: |
+          chmod +x "$CM_BUILD_DIR/IOSBUILD/process_symbols.sh"
+          chmod +x "$CM_BUILD_DIR/IOSBUILD/process_symbols_il2cpp.sh"
+          chmod +x "$CM_BUILD_DIR/IOSBUILD/usymtool"
+          chmod +x "$CM_BUILD_DIR/IOSBUILD/usymtoolarm64"
+          find "$CM_BUILD_DIR/IOSBUILD" -type f -name "*.sh" -exec chmod +x {} \;
+
       - name: Check Xcode project
         script: |
           ls -la "$CM_BUILD_DIR/IOSBUILD"
