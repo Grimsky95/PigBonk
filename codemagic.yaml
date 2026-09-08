@@ -7,7 +7,7 @@ workflows:
     environment:
       xcode: latest
 
-        scripts:
+    scripts:
       - name: Fix Unity script permissions
         script: |
           chmod +x "$CM_BUILD_DIR/IOSBUILD/process_symbols.sh"
