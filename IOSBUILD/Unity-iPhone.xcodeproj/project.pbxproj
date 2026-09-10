@@ -353,6 +353,7 @@
 		39B5CB878D53B99534B11B55 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
 		3B557CF9358F36A58A8F38FC /* UnityEngine.PhysicsModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.PhysicsModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.PhysicsModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		3BA0990F0FC7F8ECF11899BA /* UnityEngine.InputForUIModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.InputForUIModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.InputForUIModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
+		3BF0F548641EA67234EF4822 /* Assembly-CSharp__3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__3.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__3.cpp"; sourceTree = SOURCE_ROOT; };
 		3C1439DA92288F74DB18D0AF /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = main.mm; path = Classes/main.mm; sourceTree = SOURCE_ROOT; };
 		3C87C6331583863CBF6F57C3 /* Generics__115.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__115.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__115.cpp; sourceTree = SOURCE_ROOT; };
 		3CC546E182B89988089AC598 /* UnityEngine.UIElementsModule__3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule__3.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule__3.cpp; sourceTree = SOURCE_ROOT; };
@@ -538,6 +539,7 @@
 		8F88021824C7597D5382883B /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
 		8FE3E92069BB36F8854D7277 /* __Generated_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = __Generated_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/__Generated_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		90114C270D8D46748478032F /* UnityEngine.CoreModule__1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule__1.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.CoreModule__1.cpp; sourceTree = SOURCE_ROOT; };
+		901CB410390827075F68C913 /* UnityEngine.VideoModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.VideoModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.VideoModule.cpp; sourceTree = SOURCE_ROOT; };
 		90E69A22DD43A16E030D8110 /* UnityEngine.UnityAnalyticsCommonModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.UnityAnalyticsCommonModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UnityAnalyticsCommonModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		90F07D4DE7074C7A16195AE2 /* Generics__113.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__113.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__113.cpp; sourceTree = SOURCE_ROOT; };
 		90F988B9408B24D2709A5933 /* Unity.InputSystem__5.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Unity.InputSystem__5.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Unity.InputSystem__5.cpp; sourceTree = SOURCE_ROOT; };
@@ -737,6 +739,7 @@
 		EAFCEA713D2A37FF5D81C6CB /* mscorlib__9.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib__9.cpp; path = Il2CppOutputProject/Source/il2cppOutput/mscorlib__9.cpp; sourceTree = SOURCE_ROOT; };
 		EB1CC5E9B4170C22555C2D0F /* VideoPlayer.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = VideoPlayer.mm; path = Classes/Unity/VideoPlayer.mm; sourceTree = SOURCE_ROOT; };
 		EB3408953E5F4E8B5F088360 /* Generics__62.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__62.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__62.cpp; sourceTree = SOURCE_ROOT; };
+		EC279EBE6B3C74063A630430 /* Generics__139.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__139.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__139.cpp; sourceTree = SOURCE_ROOT; };
 		ECAF71504226E32235BC8E2F /* UnityEngine.CoreModule__3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.CoreModule__3.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.CoreModule__3.cpp; sourceTree = SOURCE_ROOT; };
 		ECC976B319C3C569FF99B79B /* DisplayManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = DisplayManager.mm; path = Classes/Unity/DisplayManager.mm; sourceTree = SOURCE_ROOT; };
 		ED613333B0729ED56AEDEA4D /* Unity.InputSystem__2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Unity.InputSystem__2.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Unity.InputSystem__2.cpp; sourceTree = SOURCE_ROOT; };
@@ -751,6 +754,7 @@
 		F2E4BD281D8D2761198E3AA0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = PrivacyInfo.xcprivacy; name = PrivacyInfo.xcprivacy; path = UnityFramework/PrivacyInfo.xcprivacy; sourceTree = SOURCE_ROOT; };
 		F2E5D9A741FB7ADF7324BC5B /* System.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = System.cpp; path = Il2CppOutputProject/Source/il2cppOutput/System.cpp; sourceTree = SOURCE_ROOT; };
 		F311E9EE7D978D35B6A8A0D8 /* Generics__38.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__38.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__38.cpp; sourceTree = SOURCE_ROOT; };
+		F32E24B5FD8122F20E7308A7 /* UnityEngine.VideoModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.VideoModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.VideoModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		F479FCE1D625BC61FFD939EF /* Generics__32.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__32.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__32.cpp; sourceTree = SOURCE_ROOT; };
 		F4F4286D3BE59E565564055C /* UnityEngine.AssetBundleModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AssetBundleModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.AssetBundleModule.cpp; sourceTree = SOURCE_ROOT; };
 		F55249155698357E094F40BE /* UnityEngine.UIElementsModule__8.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule__8.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule__8.cpp; sourceTree = SOURCE_ROOT; };
@@ -764,7 +768,9 @@
 		F7E6B40EFDCF5B03435976EA /* Generics__129.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__129.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__129.cpp; sourceTree = SOURCE_ROOT; };
 		F828452E792C2569D9C775E5 /* Assembly-CSharp__1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = "Assembly-CSharp__1.cpp"; path = "Il2CppOutputProject/Source/il2cppOutput/Assembly-CSharp__1.cpp"; sourceTree = SOURCE_ROOT; };
 		F848B392DAA96A64C479853F /* Generics__52.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__52.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__52.cpp; sourceTree = SOURCE_ROOT; };
+		F98883DE16B476EDC83A25E2 /* UnityEngine.ParticleSystemModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.ParticleSystemModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.ParticleSystemModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		F9F1230E7B00F6B2FFC7A8EB /* UnityEngine.Physics2DModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.Physics2DModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.Physics2DModule.cpp; sourceTree = SOURCE_ROOT; };
+		FA0D72F8EDBD0798BCFC9916 /* UnityEngine.ParticleSystemModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.ParticleSystemModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.ParticleSystemModule.cpp; sourceTree = SOURCE_ROOT; };
 		FA5CF3045C270E3EC6F027AB /* Il2CppCCFieldValuesTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppCCFieldValuesTable.c; path = Il2CppOutputProject/Source/il2cppOutput/Il2CppCCFieldValuesTable.c; sourceTree = SOURCE_ROOT; };
 		FAB4D031E79E43D0CC876610 /* Il2CppGenericMethodPointerTable.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = Il2CppGenericMethodPointerTable.c; path = Il2CppOutputProject/Source/il2cppOutput/Il2CppGenericMethodPointerTable.c; sourceTree = SOURCE_ROOT; };
 		FAFD07214C9BFA3D385DC8FA /* UnityEngine.AdaptivePerformanceModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.AdaptivePerformanceModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.AdaptivePerformanceModule.cpp; sourceTree = SOURCE_ROOT; };
@@ -1005,6 +1011,7 @@
 				359EA6DE6F0ADB889FC61B63 /* Assembly-CSharp_CodeGen.c */,
 				F828452E792C2569D9C775E5 /* Assembly-CSharp__1.cpp */,
 				0625BA89AA0F71807DF4285A /* Assembly-CSharp__2.cpp */,
+				3BF0F548641EA67234EF4822 /* Assembly-CSharp__3.cpp */,
 				DC641E85B09D087E3E294418 /* GenericMethods.cpp */,
 				CF08E8E4A81091C5FDB9F66D /* GenericMethods__1.cpp */,
 				CFD9F8BCEB8E8AB7DDA7F121 /* GenericMethods__10.cpp */,
@@ -1092,6 +1099,7 @@
 				AE0802ABF09429FB760EF535 /* Generics__136.cpp */,
 				B1755474AC173DBAFD0DDC54 /* Generics__137.cpp */,
 				1F7104240841C1027BA8A845 /* Generics__138.cpp */,
+				EC279EBE6B3C74063A630430 /* Generics__139.cpp */,
 				CB4953DB01619C32AB0D6487 /* Generics__14.cpp */,
 				26CA78F1FFFB56AD4EBA84D6 /* Generics__15.cpp */,
 				0FD8E595BA80129EA8DD43F4 /* Generics__16.cpp */,
@@ -1313,6 +1321,8 @@
 				544BB825B8624DFAB4CA9C2C /* UnityEngine.JSONSerializeModule_CodeGen.c */,
 				A4112E96D6CCC55E63516591 /* UnityEngine.MathematicsModule.cpp */,
 				DD2661E70AC11B2DB8F3A102 /* UnityEngine.MathematicsModule_CodeGen.c */,
+				FA0D72F8EDBD0798BCFC9916 /* UnityEngine.ParticleSystemModule.cpp */,
+				F98883DE16B476EDC83A25E2 /* UnityEngine.ParticleSystemModule_CodeGen.c */,
 				F9F1230E7B00F6B2FFC7A8EB /* UnityEngine.Physics2DModule.cpp */,
 				9432641D8FAD3395C648341C /* UnityEngine.Physics2DModule_CodeGen.c */,
 				18DED093666769E8E1783A59 /* UnityEngine.PhysicsCore2DModule.cpp */,
@@ -1378,6 +1388,8 @@
 				B13B5CAA12B4643FE811ED64 /* UnityEngine.UnityWebRequestModule_CodeGen.c */,
 				46D7F0219796DB59D3B54049 /* UnityEngine.VFXModule.cpp */,
 				0C361D905CC46C46E74E790D /* UnityEngine.VFXModule_CodeGen.c */,
+				901CB410390827075F68C913 /* UnityEngine.VideoModule.cpp */,
+				F32E24B5FD8122F20E7308A7 /* UnityEngine.VideoModule_CodeGen.c */,
 				652C3B4418CC4076B5B964F7 /* UnityEngine.XRModule.cpp */,
 				0D877878793A1AFE06CA78FD /* UnityEngine.XRModule_CodeGen.c */,
 				73E1EB45A942E11178F3915F /* UnityEngine.cpp */,
@@ -2017,7 +2029,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = Debug;
@@ -2064,7 +2076,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = Release;
@@ -2114,7 +2126,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				VALIDATE_PRODUCT = YES;
 				WRAPPER_EXTENSION = xctest;
@@ -2173,7 +2185,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				WRAPPER_EXTENSION = xctest;
 			};
@@ -2218,7 +2230,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
 				UNITY_CLOUD_PROJECT_ID = "05547230-3d21-4eb8-9645-e31364e2da9b";
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = ReleaseForRunning;
@@ -2265,7 +2277,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = ReleaseForRunning;
@@ -2315,7 +2327,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				VALIDATE_PRODUCT = YES;
 				WRAPPER_EXTENSION = xctest;
@@ -2361,7 +2373,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
 				UNITY_CLOUD_PROJECT_ID = "05547230-3d21-4eb8-9645-e31364e2da9b";
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = ReleaseForProfiling;
@@ -2408,7 +2420,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = ReleaseForProfiling;
@@ -2458,7 +2470,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				VALIDATE_PRODUCT = YES;
 				WRAPPER_EXTENSION = xctest;
@@ -2690,7 +2702,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				WARNING_CFLAGS = "-Wno-missing-declarations";
 			};
@@ -2778,7 +2790,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				WARNING_CFLAGS = "-Wno-missing-declarations";
 			};
@@ -2866,7 +2878,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				WARNING_CFLAGS = "-Wno-missing-declarations";
 			};
@@ -2956,7 +2968,7 @@
 				UNITY_RUNTIME_VERSION = 6000.6.0f1;
 				UNITY_SCRIPTING_BACKEND = il2cpp;
 				UNITY_TRAMPOLINE_VERSION = 1;
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 				WARNING_CFLAGS = "-Wno-missing-declarations";
 			};
@@ -3002,7 +3014,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
 				UNITY_CLOUD_PROJECT_ID = "05547230-3d21-4eb8-9645-e31364e2da9b";
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = Debug;
@@ -3046,7 +3058,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
 				UNITY_CLOUD_PROJECT_ID = "05547230-3d21-4eb8-9645-e31364e2da9b";
-				USYM_UPLOAD_AUTH_TOKEN = e6c3e4220ecf2536916c56ee012c6653154428a6d7bb1968a06e30ca78bd7f19;
+				USYM_UPLOAD_AUTH_TOKEN = ef706087b1f3e1356e8a70a3120734e4e82bd1cb37a0028c241927894dcf7bff;
 				USYM_UPLOAD_URL_SOURCE = "https://perf-events.cloud.unity3d.com/url";
 			};
 			name = Release;

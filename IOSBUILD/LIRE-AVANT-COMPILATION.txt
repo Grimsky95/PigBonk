@@ -1,0 +1,3 @@
+Ouvrir Unity-iPhone.xcodeproj sur le Mac de build. Configurer l’équipe Apple et la signature, puis Archive / Export IPA.
+Sur iPhone : Fichiers > Sur mon iPhone > PigBonk > Logs. Quatre journaux maximum, environ 2 Mo chacun.
+Les logs restent locaux. Les erreurs Unity, exceptions, cycles de vie et débuts/fins de run sont enregistrés. Un crash natif brutal peut nécessiter le rapport de crash iOS.
